@@ -1,8 +1,8 @@
 (function(){
 /* ================= সেটিংস ================= */
 const CFG={
-  TG_WORKER:"",
-  PAUSE_MIN:15,
+  TG_WORKER:"https://medix-telegram-notify.tanvirahmedsifat8.workers.dev",
+  PAUSE_MIN:5,
   NOTIFY_GAP_MIN:1
 };
 
