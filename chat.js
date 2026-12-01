@@ -3,7 +3,7 @@
 const CFG={
   TG_WORKER:"https://medix-telegram-notify.tanvirahmedsifat8.workers.dev",
   PAUSE_MIN:5,
-  NOTIFY_GAP_MIN:1
+  NOTIFY_GAP_MIN:0
 };
 
 /* ================= বটের বাংলা উত্তর ================= */
@@ -45,7 +45,7 @@ let msgsCache=[],botBusy=false,talkLock=false;
 /* ================= অ্যাডমিনকে জানানোর বার্তা ================= */
 const ackText=()=>CFG.TG_WORKER
   ?'🤖 ঠিক আছে! আপনার অনুরোধ অ্যাডমিনকে জানিয়ে দিয়েছি। তিনি সুযোগ পেলেই এখানে উত্তর দেবেন। এর মধ্যে ওয়েবসাইট সম্পর্কে যেকোনো প্রশ্ন আমাকে করতে পারেন।'
-  :'🤖 ঠিক আছে! আপনার অনুরোধ অ্যাডমিনের ইনবক্সে পাঠানো হয়েছে। তিনি ওয়েবসাইটে প্রবেশ করলে এখানে উত্তর দেবেন। এর মধ্যে ওয়েবসাইট সম্পর্কে যেকোনো প্রশ্ন করতে পারেন।';
+  :'🤖 ঠিক আছে! আপনার অনুরোধ অ্যাডমিনের ইনবক্সে পাঠানো হয়েছে। তিনি ওয়েবসাইটে প্রবেশ করলে এখানে উত্তর দেবেন। এর মধ্যে ওয়েবসাইট সম্পর্কে যেকোনো প্রশ্ন আমাকে করতে পারেন।';
 
 /* ================= বাংলা ভাষা শনাক্তকরণ ================= */
 const isBn=s=>/[\u0980-\u09FF]/.test(s);
@@ -516,12 +516,16 @@ function maybeBot(){
 async function notify(text,urgent){
   if(!CFG.TG_WORKER||!me||isAdmin)return;
 
-  const last=(myChat&&myChat.lastNotify)||0;
-
-  if(Date.now()-last<CFG.NOTIFY_GAP_MIN*60000)return;
-
   try{
     const tok=await me.getIdToken();
+    const timeText=new Date().toLocaleString('bn-BD',{timeZone:'Asia/Dhaka'});
+
+    const msg=
+      '🔔 আপনার সাথে একজন স্টুডেন্ট চ্যাট করতে চাচ্ছে!\n'+
+      '👤 নাম: '+(uname||'একজন স্টুডেন্ট')+'\n'+
+      (me.email?'📧 ইমেইল: '+me.email+'\n':'')+
+      '💬 বার্তা: '+String(text).slice(0,300)+'\n'+
+      '🕒 সময়: '+timeText;
 
     const r=await fetch(CFG.TG_WORKER,{
       method:'POST',
@@ -531,7 +535,7 @@ async function notify(text,urgent){
       },
       body:JSON.stringify({
         name:uname,
-        text:String(text).slice(0,300),
+        text:msg,
         urgent:!!urgent
       })
     });
@@ -850,7 +854,7 @@ let userBar=null;
       talkLock=false;
       b.disabled=false;
       b.style.opacity='1';
-    },30000);
+    },2000);
   };
 })();
 
