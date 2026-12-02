@@ -8,7 +8,7 @@ const CFG={
 
 /* ================= বটের বাংলা উত্তর ================= */
 const TXT={
-  welcome:"আসসালামু আলাইকুম! MEDIX FORUM সম্পর্কে যেকোনো কিছু আমাকে জিজ্ঞেস করুন। যেমন: বিভাগ, বিষয় ও বই, ৩ডি অ্যানাটমি মডেল, পরীক্ষা, নোটিশ অথবা যোগাযোগ। অ্যাডমিনের সঙ্গে সরাসরি কথা বলতে চাইলে নিচের 'অ্যাডমিনের সঙ্গে কথা বলুন' বাটনে চাপ দিন।",
+  welcome:"আসসালামু আলাইকুম! আমি MEDIX FORUM-এর AI সহকারী। বিভাগ, বিষয় ও বই, ৩ডি অ্যানাটমি মডেল, পরীক্ষা, নোটিশ—পাশাপাশি Anatomy, Physiology, Community Medicine, English, Computer বা পড়াশোনা ও মনের যেকোনো কথা আমাকে নির্দ্বিধায় জিজ্ঞেস করতে পারেন। অ্যাডমিনের সঙ্গে সরাসরি কথা বলতে চাইলে নিচের 'অ্যাডমিনের সঙ্গে কথা বলুন' বাটনে চাপ দিন।",
 
   exam:"সাপ্তাহিক পরীক্ষা দিতে মেনু (☰) খুলে অনুশীলন বিভাগের অধীনে সাপ্তাহিক পরীক্ষা অপশনে যান। পরীক্ষায় অংশ নিতে পরীক্ষার পেজে আবেদন করতে হবে এবং অ্যাডমিন আবেদন অনুমোদন করবেন। তার আগে আপনার পরিচয় যাচাই (KYC) অনুমোদিত হতে হবে। ফলাফল প্রকাশের পর দেখতে পারবেন।",
 
@@ -18,17 +18,17 @@ const TXT={
 
   app:"আপনার ব্রাউজারের মেনুতে 'অ্যাপ ইনস্টল করুন' অথবা 'হোম স্ক্রিনে যোগ করুন' অপশন দেখালে সেটিতে চাপ দিন। তাহলে ওয়েবসাইটটি ফোনে অ্যাপের মতো ব্যবহার করতে পারবেন।",
 
-  chat:"আপনি যেকোনো সময় এখানে আমার সঙ্গে কথা বলতে পারেন। অ্যাডমিনের সঙ্গে সরাসরি কথা বলতে চাইলে 'অ্যাডমিনের সঙ্গে কথা বলুন' বাটনে চাপ দিন। আমি তাঁকে আপনার অনুরোধ জানিয়ে দেব।",
+  chat:"আপনি যেকোনো সময় এখানে আমার সঙ্গে পড়াশোনা বা মনের যেকোনো কথা বলতে পারেন। অ্যাডমিনের সঙ্গে সরাসরি কথা বলতে চাইলে 'অ্যাডমিনের সঙ্গে কথা বলুন' বাটনে চাপ দিন। আমি তাঁকে আপনার অনুরোধ জানিয়ে দেব।",
 
-  adminInfo:"অ্যাডমিন এই ফোরাম পরিচালনা করেন। ওয়েবসাইট সম্পর্কে বেশিরভাগ প্রশ্নের উত্তর আমি এখনই দিতে পারি। সরাসরি অ্যাডমিনের সঙ্গে কথা বলতে নিচের বাটনে চাপ দিন।",
+  adminInfo:"অ্যাডমিন এই ফোরাম পরিচালনা করেন। ওয়েবসাইট বা পড়াশোনা বিষয়ক যেকোনো প্রশ্নের উত্তর আমি এখনই দিতে পারি। সরাসরি অ্যাডমিনের সঙ্গে কথা বলতে নিচের বাটনে চাপ দিন।",
 
-  thanks:"আপনাকেও ধন্যবাদ! MEDIX FORUM সম্পর্কে আরও কিছু জানার থাকলে নির্দ্বিধায় প্রশ্ন করুন।",
+  thanks:"আপনাকেও ধন্যবাদ! আরও কিছু জানার থাকলে বা কথা বলতে চাইলে নির্দ্বিধায় লিখুন।",
 
-  hello:"ওয়া আলাইকুমুস সালাম! আমি MEDIX-এর ভার্চুয়াল সহকারী। বিভাগ, বিষয়, বই, পরীক্ষা, ৩ডি মডেল, নোটিশ অথবা যোগাযোগ সম্পর্কে আমাকে প্রশ্ন করুন।",
+  hello:"ওয়া আলাইকুমুস সালাম! আমি MEDIX FORUM-এর AI সহকারী। বিভাগ, বই, পরীক্ষা, ৩ডি মডেল কিংবা Anatomy, Physiology, Community Medicine, English, Computer—যেকোনো প্রশ্ন করুন বা মনের কথা শেয়ার করুন!",
 
-  help:"আমি আপনাকে যেসব বিষয়ে সাহায্য করতে পারি:\n\n১. বিভাগ ও ক্যারিয়ার\n২. প্রথম বর্ষের বিষয় ও বই\n৩. বোর্ড পরীক্ষার প্রশ্ন\n৪. সাপ্তাহিক পরীক্ষা\n৫. ৩ডি অ্যানাটমি মডেল\n৬. মানবদেহের বিভিন্ন অঙ্গ ও অ্যানাটমি\n৭. নোটিশ ও বিজ্ঞপ্তি\n৮. শিক্ষক ও ক্লাসের শিট\n৯. যোগাযোগ ও লগইন সংক্রান্ত সাহায্য\n\nঅ্যাডমিনের সঙ্গে কথা বলতে নিচের বাটনে চাপ দিন।",
+  help:"আমি আপনাকে যেসব বিষয়ে সাহায্য করতে পারি:\n\n১. বিভাগ ও ক্যারিয়ার\n২. প্রথম বর্ষের বিষয় ও বই\n৩. বোর্ড পরীক্ষার প্রশ্ন ও সাপ্তাহিক পরীক্ষা\n৪. ৩ডি অ্যানাটমি মডেল ও মানবদেহের সিস্টেম\n৫. Anatomy, Physiology, Community Medicine, English ও Computer-এর যেকোনো প্রশ্ন\n৬. পড়াশোনার চাপ বা সুখ-দুঃখের আলাপ\n৭. নোটিশ, শিক্ষকদের শিট ও যোগাযোগ\n\nঅ্যাডমিনের সঙ্গে সরাসরি কথা বলতে নিচের বাটনে চাপ দিন।",
 
-  fallback:"দুঃখিত! আপনার প্রশ্নটি আমি ঠিকভাবে বুঝতে পারিনি। অনুগ্রহ করে একটু সহজভাবে আবার প্রশ্ন করুন।\n\nআপনি বিভাগ, বিষয়, বই, ৩ডি মডেল, পরীক্ষা, নোটিশ অথবা যোগাযোগ সম্পর্কে জানতে পারেন। প্রয়োজনে অ্যাডমিনের সঙ্গেও কথা বলতে পারবেন।"
+  fallback:"দুঃখিত, এই মুহূর্তে AI সার্ভারের সাথে সংযোগ হতে একটু সমস্যা হচ্ছে। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন অথবা প্রয়োজনে নিচের বাটনে চাপ দিয়ে অ্যাডমিনের সঙ্গে কথা বলুন।"
 };
 
 /* ================= সেটআপ ================= */
@@ -44,8 +44,8 @@ let msgsCache=[],botBusy=false,talkLock=false;
 
 /* ================= অ্যাডমিনকে জানানোর বার্তা ================= */
 const ackText=()=>CFG.TG_WORKER
-  ?'🤖 ঠিক আছে! আপনার অনুরোধ অ্যাডমিনকে জানিয়ে দিয়েছি। তিনি সুযোগ পেলেই এখানে উত্তর দেবেন। এর মধ্যে ওয়েবসাইট সম্পর্কে যেকোনো প্রশ্ন আমাকে করতে পারেন।'
-  :'🤖 ঠিক আছে! আপনার অনুরোধ অ্যাডমিনের ইনবক্সে পাঠানো হয়েছে। তিনি ওয়েবসাইটে প্রবেশ করলে এখানে উত্তর দেবেন। এর মধ্যে ওয়েবসাইট সম্পর্কে যেকোনো প্রশ্ন আমাকে করতে পারেন।';
+  ?'🤖 ঠিক আছে! আপনার অনুরোধ অ্যাডমিনকে জানিয়ে দিয়েছি। তিনি সুযোগ পেলেই এখানে উত্তর দেবেন। এর মধ্যে ওয়েবসাইট বা পড়াশোনা সম্পর্কে যেকোনো প্রশ্ন আমাকে করতে পারেন।'
+  :'🤖 ঠিক আছে! আপনার অনুরোধ অ্যাডমিনের ইনবক্সে পাঠানো হয়েছে। তিনি ওয়েবসাইটে প্রবেশ করলে এখানে উত্তর দেবেন। এর মধ্যে যেকোনো প্রশ্ন আমাকে করতে পারেন।';
 
 /* ================= বাংলা ভাষা শনাক্তকরণ ================= */
 const isBn=s=>/[\u0980-\u09FF]/.test(s);
@@ -171,7 +171,7 @@ function deptAns(d,n){
   '\nবিস্তারিত জানতে বিভাগসমূহ ট্যাব → '+d.s+' দেখুন।';
 }
 
-/* ================= অ্যানাটমি ও মানবদেহ ================= */
+/* ================= অ্যানাটমি ও মানবদেহ (লোকাল কুইক রেফারেন্স) ================= */
 function sysHit(n,s){
   const words=norm(s.name).trim().split(' ').filter(w=>
     w.length>3&&w!=='system'&&w!=='and'
@@ -258,30 +258,30 @@ function bookLine(s){
   ).join('; ');
 }
 
-/* ================= মূল বট ================= */
+/* ================= লোকাল ফাস্ট রাউটার (ওয়েবসাইটের সরাসরি তথ্য) ================= */
 function answerFor(q){
   const n=addAlias(norm(q)),words=n.trim().split(' ').length;
 
   if(wantAdmin(n))return {handoff:true};
 
-  if(words<=5&&anyK(n,['thanks','thank','thank you','ধন্যবাদ','জাজাকাল্লাহ','শুকরিয়া'])){
+  if(words<=4&&anyK(n,['thanks','thank','thank you','ধন্যবাদ','জাজাকাল্লাহ','শুকরিয়া'])){
     return {text:TXT.thanks};
   }
 
-  if(words<=5&&anyK(n,['hi','hello','hey','salam','assalamu','assalamualaikum','সালাম','হ্যালো','হাই'])){
+  if(words<=4&&anyK(n,['hi','hello','hey','salam','assalamu','assalamualaikum','সালাম','হ্যালো','হাই'])){
     return {text:TXT.hello};
   }
 
-  if(anyK(n,['help','what can you do','what do you do','সাহায্য','কী পারো','কি পারো','কী করতে পারো'])){
+  if(words<=6&&anyK(n,['help','what can you do','what do you do','সাহায্য','কী পারো','কি পারো','কী করতে পারো'])){
     return {text:TXT.help};
   }
 
-  /* বিভাগ */
+  /* বিভাগ (লোকাল ওয়েবসাইট ডেটা) */
   const dm=deptMatches(n);
 
-  if(dm.length===1)return {text:deptAns(dm[0],n)};
+  if(dm.length===1&&words<=8)return {text:deptAns(dm[0],n)};
 
-  if(dm.length>1){
+  if(dm.length>1&&words<=8){
     return {
       text:'আপনার প্রশ্নের সঙ্গে এই বিভাগগুলো মিলেছে: '+
       dm.map(d=>d.n).join('; ')+
@@ -289,21 +289,31 @@ function answerFor(q){
     };
   }
 
-  /* অ্যানাটমি */
-  const tb=findTopic(n);
-  if(tb)return {text:topicAns(tb,n)};
+  /* ৩ডি মডেল ও সিস্টেম ওভারভিউ (শুধু ওয়েবসাইটের সিস্টেম/৩ডি মডেল চাইলে) */
+  if(words<=6&&anyK(n,['3d','model','থ্রিডি','৩ডি','মডেল','মানবদেহ','body system','human body'])){
+    return {
+      text:'অ্যানাটমি ট্যাবে '+g.ap.length+
+      'টি মানবদেহের সিস্টেম রয়েছে: '+
+      g.ap.map(s=>s.name.replace(/ System$/,'')).join(', ')+
+      '। যেকোনো সিস্টেমে চাপ দিলে বিস্তারিত নোট ও ৩ডি মডেল দেখতে পারবেন। আঙুল দিয়ে মডেল ঘোরাতে এবং দুই আঙুল দিয়ে জুম করতে পারবেন।'
+    };
+  }
 
-  const sm=g.ap.filter(s=>sysHit(n,s));
-  if(sm.length)return {text:sysAns(sm[0])};
+  /* ছোট সংজ্ঞা/টপিক কুইক-হিট (যেমন শুধু "Heart" বা "Nephron" লিখলে) */
+  if(words<=3){
+    const tb=findTopic(n);
+    if(tb)return {text:topicAns(tb,n)};
+    const sm=g.ap.filter(s=>sysHit(n,s));
+    if(sm.length)return {text:sysAns(sm[0])};
+  }
 
   /* পরীক্ষা ও বোর্ড প্রশ্ন */
-  if(anyK(n,['exam','weekly','test','quiz','result','results','kyc','পরীক্ষা','এক্সাম','রেজাল্ট','ফলাফল'])){
+  if(words<=7&&anyK(n,['exam','weekly','quiz','result','results','kyc','পরীক্ষা','এক্সাম','রেজাল্ট','ফলাফল'])){
     return {text:TXT.exam};
   }
 
   const bq=g.board;
-
-  if(bq&&anyK(n,['board','previous year','past paper','প্রশ্ন','বোর্ড'])){
+  if(bq&&words<=7&&anyK(n,['board','previous year','past paper','বোর্ড প্রশ্ন','বোর্ড'])){
     return {
       text:bq.n+' মেনু (☰)-এর অনুশীলন বিভাগে রয়েছে। বিষয়সমূহ: '+
       bq.subs.map(x=>x.n).join(', ')+'।'
@@ -317,7 +327,7 @@ function answerFor(q){
 
   const bookAsk=anyK(n,BOOKW);
 
-  if(bookAsk&&sub.length){
+  if(bookAsk&&sub.length&&words<=8){
     return {
       text:cut(
         sub.map(bookLine).join('\n')+
@@ -327,7 +337,7 @@ function answerFor(q){
     };
   }
 
-  if(bookAsk){
+  if(bookAsk&&words<=6){
     return {
       text:cut(
         g.subjects.map(bookLine).join('\n')+
@@ -337,13 +347,8 @@ function answerFor(q){
     };
   }
 
-  const FY=['first year','1st year','subjects','subject','প্রথম বর্ষ','১ম বর্ষ','সাবজেক্ট','বিষয়'];
-
-  if(anyK(n,FY)||(sub.length&&!anyK(n,['anatomy','physiology','এনাটমি','অ্যানাটমি','ফিজিওলজি']))){
-    if(sub.length&&!anyK(n,FY)){
-      return {text:cut(sub.map(bookLine).join('\n'),900)};
-    }
-
+  const FY=['first year','1st year','প্রথম বর্ষ','১ম বর্ষ','বিষয় ও বই','বিষয় ও বই'];
+  if(words<=6&&anyK(n,FY)){
     return {
       text:'প্রথম বর্ষের বিষয়সমূহ: '+
       g.subjects.map(s=>s.n).join(', ')+
@@ -352,7 +357,7 @@ function answerFor(q){
   }
 
   /* বিভাগ পরিচিতি */
-  if(anyK(n,['departments','department','dept','course','courses','diploma','ডিপার্টমেন্ট','বিভাগ','কোর্স','ডিপ্লোমা'])){
+  if(words<=6&&anyK(n,['departments','department','dept','diploma','ডিপার্টমেন্ট','বিভাগ','বিভাগসমূহ','ডিপ্লোমা'])){
     return {
       text:'আমাদের ডিপ্লোমা কোর্সে '+g.dept.length+
       'টি বিভাগ রয়েছে: '+g.dept.map(d=>d.n).join('; ')+
@@ -360,38 +365,26 @@ function answerFor(q){
     };
   }
 
-  /* মানবদেহ ও ৩ডি মডেল */
-  if(anyK(n,['anatomy','physiology','3d','model','body system','human body','এনাটমি','অ্যানাটমি','ফিজিওলজি','থ্রিডি','৩ডি','মডেল','মানবদেহ'])){
-    return {
-      text:'অ্যানাটমি ট্যাবে '+g.ap.length+
-      'টি মানবদেহের সিস্টেম রয়েছে: '+
-      g.ap.map(s=>s.name.replace(/ System$/,'')).join(', ')+
-      '। যেকোনো সিস্টেমে চাপ দিলে বিস্তারিত নোট ও ৩ডি মডেল দেখতে পারবেন। আঙুল দিয়ে মডেল ঘোরাতে এবং দুই আঙুল দিয়ে জুম করতে পারবেন। যেকোনো টপিক আমাকে প্রশ্ন করতে পারেন। যেমন: নেফ্রন কী?'
-    };
-  }
-
   /* শিক্ষক ও টিউটোরিয়াল */
-  if(anyK(n,['teacher','sheet','tutorial','slide','class','শিক্ষক','স্যার','শীট','টিউটোরিয়াল','স্লাইড','ক্লাস'])){
+  if(words<=6&&anyK(n,['teacher','sheet','tutorial','slide','শিক্ষক','স্যার','শীট','টিউটোরিয়াল','স্লাইড'])){
     return {
       text:'শিক্ষক বিভাগে শিক্ষকদের শিট এবং বিষয় ও টপিক অনুযায়ী টিউটোরিয়াল ও ক্লাস স্লাইড রয়েছে। কিছু টপিকের উপকরণ এখনো যুক্ত করা হয়নি।'
     };
   }
 
   /* নোটিশ */
-  if(anyK(n,['notice','announcement','news','jubilee','event','নোটিশ','বিজ্ঞপ্তি','খবর'])){
+  if(words<=6&&anyK(n,['notice','announcement','news','jubilee','নোটিশ','বিজ্ঞপ্তি','খবর'])){
     const notices=g.notices.slice(-3).reverse();
-
     return {
       text:cut(
         notices.map(x=>x.date+': '+x.title+' — '+cut(strip(x.text),110)).join('\n'),
         900
-      )+
-      '\n\nসব নোটিশ নোটিশ বিভাগে দেখুন।'
+      )+'\n\nসব নোটিশ নোটিশ বিভাগে দেখুন।'
     };
   }
 
   /* যোগাযোগ */
-  if(anyK(n,['contact','phone','number','call','email','mail','whatsapp','facebook','address','location','যোগাযোগ','ফোন','নম্বর','ঠিকানা','ইমেইল','হোয়াটসঅ্যাপ','ফেসবুক'])){
+  if(words<=6&&anyK(n,['contact','phone','number','email','mail','whatsapp','facebook','address','location','যোগাযোগ','ফোন','নম্বর','ঠিকানা','ইমেইল','হোয়াটসঅ্যাপ','ফেসবুক'])){
     return {
       text:g.contact.map(c=>c[0]+': '+strip(c[1])).join('\n')+
       '\n\nআরও তথ্য যোগাযোগ বিভাগে রয়েছে।'
@@ -399,31 +392,62 @@ function answerFor(q){
   }
 
   /* পরিচিতি */
-  if(anyK(n,['about','who are you','organization','organisation','president','secretary','leader','shibir','chhatrashibir','সভাপতি','সেক্রেটারি','শিবির','সম্পর্কে'])){
+  if(words<=6&&anyK(n,['about','president','secretary','leader','shibir','chhatrashibir','সভাপতি','সেক্রেটারি','শিবির','সম্পর্কে'])){
     return {text:TXT.about};
   }
 
   /* লগইন */
-  if(anyK(n,['login','log in','sign in','signin','password','account','profile','register','sign up','লগইন','পাসওয়ার্ড','প্রোফাইল','একাউন্ট','অ্যাকাউন্ট'])){
+  if(words<=6&&anyK(n,['login','log in','sign in','signin','password','account','profile','register','sign up','লগইন','পাসওয়ার্ড','প্রোফাইল','একাউন্ট','অ্যাকাউন্ট'])){
     return {text:TXT.login};
   }
 
   /* অ্যাপ */
-  if(anyK(n,['app','install','apk','অ্যাপ','অ্যাপস'])){
+  if(words<=5&&anyK(n,['app','install','apk','অ্যাপ','অ্যাপস'])){
     return {text:TXT.app};
   }
 
-  /* অ্যাডমিন */
-  if(anyK(n,['admin','অ্যাডমিন','এডমিন'])){
-    return {text:TXT.adminInfo};
-  }
+  /* বাকি সব একাডেমিক প্রশ্ন, ব্যাখ্যা ও সুখ-দুঃখের আলাপ সরাসরি Gemini AI-তে যাবে */
+  return {ai:true};
+}
 
-  /* চ্যাট */
-  if(anyK(n,['chat','bot','robot','বট','চ্যাট'])){
-    return {text:TXT.chat};
-  }
+/* ================= Gemini AI কল (Cloudflare Worker) ================= */
+async function askAI(question){
+  if(!CFG.TG_WORKER||!me)return TXT.fallback;
 
-  return {text:TXT.fallback};
+  try{
+    const tok=await me.getIdToken();
+    const recent=msgsCache
+      .filter(m=>m.text&&!m.urgent)
+      .slice(-8)
+      .map(m=>({
+        role:m.from==='user'?'user':'assistant',
+        text:String(m.text).replace(/^🤖\s*/,'').slice(0,800)
+      }));
+
+    const res=await fetch(CFG.TG_WORKER,{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        Authorization:'Bearer '+tok
+      },
+      body:JSON.stringify({
+        mode:'ask',
+        name:uname,
+        text:String(question).slice(0,1500),
+        history:recent
+      })
+    });
+
+    const data=await res.json().catch(()=>({}));
+    if(res.ok&&data.ok&&data.reply){
+      return String(data.reply).trim();
+    }
+    console.warn('AI Worker error:',res.status,data.error);
+    return TXT.fallback;
+  }catch(e){
+    console.warn('AI fetch error:',e);
+    return TXT.fallback;
+  }
 }
 
 /* ================= সহায়ক ফাংশন ================= */
@@ -479,8 +503,8 @@ function stop(){
   setBadge(0);
 }
 
-/* ================= বটের স্বয়ংক্রিয় উত্তর ================= */
-function maybeBot(){
+/* ================= বটের স্বয়ংক্রিয় উত্তর (Local + Hybrid AI) ================= */
+async function maybeBot(){
   if(isAdmin||!me||botBusy)return;
 
   const u=[...msgsCache].reverse().find(x=>x.from==='user');
@@ -494,22 +518,47 @@ function maybeBot(){
 
   botBusy=true;
 
-  const r=answerFor(u.text);
-  const reply=r.handoff?ackText():'🤖 '+r.text;
+  const box=el('cMsgs');
+  let typingEl=null;
 
-  setTimeout(()=>{
-    db.collection('chats').doc(me.uid).collection('messages').add({
-      text:reply.slice(0,1150),
+  try{
+    const r=answerFor(u.text);
+    let reply='';
+
+    if(r.handoff){
+      reply=ackText();
+    }else if(r.ai){
+      if(box){
+        typingEl=document.createElement('div');
+        typingEl.className='cm theirs';
+        typingEl.style.opacity='.75';
+        typingEl.textContent='🤖 AI উত্তর তৈরি করছে…';
+        box.appendChild(typingEl);
+        box.scrollTop=box.scrollHeight;
+      }
+      const aiReply=await askAI(u.text);
+      reply='🤖 '+aiReply;
+    }else{
+      await new Promise(res=>setTimeout(res,350));
+      reply='🤖 '+r.text;
+    }
+
+    if(typingEl&&typingEl.parentNode)typingEl.remove();
+
+    await db.collection('chats').doc(me.uid).collection('messages').add({
+      text:reply.slice(0,2500),
       from:'bot',
       uid:me.uid,
       time:FV.serverTimestamp()
-    })
-    .then(()=>{
-      if(r.handoff)notify(u.text,true);
-    })
-    .catch(e=>console.warn('বটের ত্রুটি',e))
-    .then(()=>{botBusy=false});
-  },700);
+    });
+
+    if(r.handoff)notify(u.text,true);
+  }catch(e){
+    if(typingEl&&typingEl.parentNode)typingEl.remove();
+    console.warn('বটের ত্রুটি',e);
+  }finally{
+    botBusy=false;
+  }
 }
 
 /* ================= টেলিগ্রাম নোটিফিকেশন ================= */
@@ -534,6 +583,7 @@ async function notify(text,urgent){
         Authorization:'Bearer '+tok
       },
       body:JSON.stringify({
+        mode:'admin_alert',
         name:uname,
         text:msg,
         urgent:!!urgent
@@ -595,7 +645,7 @@ function startThread(uid,title){
 
       const s=document.createElement('small');
 
-      s.textContent=(m.from==='bot'?'ভার্চুয়াল সহকারী • ':'')+fmt(m.time);
+      s.textContent=(m.from==='bot'?'AI সহকারী • ':'')+fmt(m.time);
 
       div.appendChild(s);
 
@@ -729,7 +779,7 @@ el('cBack').onclick=()=>{
 
 /* ================= ব্যবহারকারীর চ্যাট ================= */
 function startMine(){
-  startThread(me.uid,'অ্যাডমিন ও ভার্চুয়াল সহকারী');
+  startThread(me.uid,'অ্যাডমিন ও AI সহকারী');
 
   unMine=db.collection('chats').doc(me.uid).onSnapshot(s=>{
     myChat=s.exists?s.data():null;
@@ -861,7 +911,7 @@ let userBar=null;
 /* ================= বার্তা পাঠানো ================= */
 async function send(){
   const inp=el('cIn');
-  const text=inp.value.trim().slice(0,500);
+  const text=inp.value.trim().slice(0,1000);
 
   const uid=isAdmin?openUid:(me&&me.uid);
 
