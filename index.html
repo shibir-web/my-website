@@ -658,39 +658,51 @@ const TUTORIALS=[
   {n:"Topic 5",link:""}  
 ]},          
 ];  
-const Y1="Anatomy, Physiology, Community Medicine, Basic Computer Science, English";  
-const D=[  
- {n:"Medical Technology (Laboratory)",s:"Laboratory",t:"Medical Technology",i:"<path d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9'/>",  
-  a:"Blood, urine ও অন্যান্য নমুনা পরীক্ষা করে রোগ নির্ণয়ে সহায়তা করার প্রযুক্তি। Diagnostic lab এর মেরুদণ্ড বলা হয় এই বিভাগকে।",  
-  c:"Medical Technologist|Pathology Lab Technologist|Blood Bank Technologist|Microbiology Lab Assistant|Research Assistant|Diagnostic Centre Owner",  
-  w:"Govt. & Private Hospitals|Diagnostic Centres|Blood Banks|Research Institutes",f:"B.Sc. in Medical Technology|M.Sc. / MPH",  
-  y2:"Biochemistry|Microbiology|Hematology|Pathology",y3:"Clinical Pathology|Immunology & Serology|Blood Banking|Histopathology",y4:"Advanced Lab Practice|Lab Management|Research Methodology|Professional Ethics"},  
- {n:"Medical Technology (Radiology & Imaging)",s:"Radiology & Imaging",t:"Medical Technology",i:"<path d='M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16'/>",  
-  a:"X-ray, CT Scan, MRI ও Ultrasound এর মাধ্যমে শরীরের ভেতরের ছবি তুলে রোগ নির্ণয়ে ডাক্তারকে সহায়তা করা।",  
-  c:"Radiographer|CT Scan Technologist|MRI Technologist|Ultrasound Sonographer|Imaging Centre Manager|Medical Equipment Specialist",  
-  w:"Hospitals|Diagnostic & Imaging Centres|Medical Colleges|Equipment Companies",f:"B.Sc. in Radiology & Imaging|M.Sc. / MPH",  
-  y2:"Radiographic Physics|Radiographic Anatomy|Radiographic Positioning|Radiation Protection",y3:"Conventional X-ray|Contrast Studies|CT Scan|Ultrasound",y4:"MRI|Interventional Radiography|Research Methodology|Professional Ethics"},  
- {n:"Medical Technology (Radiotherapy)",s:"Radiotherapy",t:"Medical Technology",i:"<circle cx='12' cy='12' r='2'/><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/>",  
-  a:"Cancer রোগীদের radiation দিয়ে চিকিৎসার পরিকল্পনা ও প্রয়োগে সহায়তা করা।",  
-  c:"Radiotherapy Technologist|Treatment Planning Assistant|Dosimetry Assistant|Cancer Care Support|Radiation Safety Officer|Oncology Centre Technologist",  
-  w:"Cancer Hospitals|Oncology Centres|Nuclear Medicine Centres|Medical Colleges",f:"B.Sc. in Radiotherapy Technology|M.Sc. in Medical Physics",  
-  y2:"Radiation Physics|Radiobiology|Oncology Basics|Patient Care",y3:"Treatment Planning|Brachytherapy|Dosimetry|Radiation Safety",y4:"Advanced Radiotherapy|Quality Assurance|Research Methodology|Professional Ethics"},  
- {n:"Physiotherapy",s:"Physiotherapy",t:"Rehabilitation",i:"<circle cx='12' cy='5' r='2'/><path d='M12 8v6M7.5 10l4.5-2 4.5 2M12 14l-3 7M12 14l3 7'/>",  
-  a:"ব্যায়াম, electrotherapy ও manual therapy দিয়ে ব্যথা ও শারীরিক অক্ষমতা থেকে রোগীকে সুস্থ করার বিভাগ।",  
-  c:"Physiotherapist|Rehabilitation Therapist|Sports Physiotherapist|Pediatric Therapist|Physio Clinic Owner|Home-care Therapist",  
-  w:"Hospitals|Rehabilitation Centres|Sports Clubs|NGOs & Private Chambers",f:"B.Sc. in Physiotherapy|M.Sc. / MPH",  
-  y2:"Kinesiology|Electrotherapy|Exercise Therapy|Biomechanics",y3:"Orthopedic PT|Neuro PT|Cardio-pulmonary PT|Pediatric PT",y4:"Rehabilitation|Sports & Community PT|Research Methodology|Professional Ethics"},  
- {n:"Dental Technology",s:"Dental Technology",t:"Dental Care",i:"<path d='M12 6.5C10.5 4.8 6.5 4.3 5.7 7.6c-.7 2.7 1.2 4.7 1.7 7.2.4 2 .7 5.2 2.2 5.2 1.3 0 1-3.3 2.4-3.3s1.1 3.3 2.4 3.3c1.5 0 1.8-3.2 2.2-5.2.5-2.5 2.4-4.5 1.7-7.2C17.5 4.3 13.5 4.8 12 6.5z'/>",  
-  a:"Denture, crown, bridge ও orthodontic appliance তৈরির প্রযুক্তি — dentist দের পাশে থেকে কাজ করা।",  
-  c:"Dental Technologist|Denture Maker|Crown & Bridge Technician|Orthodontic Appliance Maker|Dental Lab Owner|Dental Assistant",  
-  w:"Dental Clinics|Dental Hospitals|Dental Labs|Dental Material Companies",f:"B.Sc. in Dental Technology|Dental Materials Specialisation",  
-  y2:"Dental Anatomy|Dental Materials|Oral Pathology|Prosthetics",y3:"Crown & Bridge|Orthodontic Appliances|Dental Ceramics|Lab Practice",y4:"Advanced Prosthodontics|Dental Lab Management|Research Methodology|Professional Ethics"},  
- {n:"Pharmacy",s:"Pharmacy",t:"Medicine Science",i:"<path d='M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7zM8.5 8.5l7 7'/>",  
-  a:"ওষুধ তৈরি, সংরক্ষণ, বিতরণ ও সঠিক ব্যবহার সম্পর্কিত বিজ্ঞান। রোগী ও ডাক্তারের মাঝে ওষুধ বিষয়ে নির্ভরযোগ্য সেতু।",  
-  c:"Pharmacist|Hospital Pharmacist|Drug Inspector|Production / QC Officer|Medical Representative|Pharmacy Owner",  
-  w:"Pharmaceutical Companies|Hospitals|Retail Pharmacies|Drug Administration (DGDA)",f:"B.Pharm|M.Pharm",  
-  y2:"Pharmaceutics|Pharmaceutical Chemistry|Pharmacognosy|Biochemistry",y3:"Pharmacology|Medicinal Chemistry|Pharmaceutical Microbiology|Dispensing Practice",y4:"Hospital & Clinical Pharmacy|Pharmaceutical Jurisprudence|Pharmaceutical Marketing|Quality Control"}  
-];  
+const Y1="English, Basic Anatomy, Basic Physiology, Basic Community Medicine and Behavioral Science, Basic Computer Science";
+const D=[
+ {n:"Medical Technology (Laboratory)",s:"Laboratory",t:"Medical Technology",i:"<path d='M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3M7.5 15h9'/>",
+  a:"Blood, urine ও অন্যান্য নমুনা পরীক্ষা করে রোগ নির্ণয়ে সহায়তা করার প্রযুক্তি। Diagnostic lab এর মেরুদণ্ড বলা হয় এই বিভাগকে।",
+  c:"Medical Technologist|Pathology Lab Technologist|Blood Bank Technologist|Microbiology Lab Assistant|Research Assistant|Diagnostic Centre Owner",
+  w:"Govt. & Private Hospitals|Diagnostic Centres|Blood Banks|Research Institutes",f:"B.Sc. in Medical Technology|M.Sc. / MPH",
+  y2:"Physics|Chemistry|Basic Microbiology and Parasitology|Medical Laboratory Science|Clinical Pathology and Haematology",
+  y3:"Clinical Chemistry|Microbiology and Parasitology|Histopathology and Blood Transfusion",
+  y4:"Clinical Biochemistry and Immunology|Special Microbiology"},
+ {n:"Medical Technology (Radiology & Imaging)",s:"Radiology & Imaging",t:"Medical Technology",i:"<path d='M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16'/>",
+  a:"X-ray, CT Scan, MRI ও Ultrasound এর মাধ্যমে শরীরের ভেতরের ছবি তুলে রোগ নির্ণয়ে ডাক্তারকে সহায়তা করা।",
+  c:"Radiographer|CT Scan Technologist|MRI Technologist|Ultrasound Sonographer|Imaging Centre Manager|Medical Equipment Specialist",
+  w:"Hospitals|Diagnostic & Imaging Centres|Medical Colleges|Equipment Companies",f:"B.Sc. in Radiology & Imaging|M.Sc. / MPH",
+  y2:"Physics|Chemistry|Basic Microbiology and Parasitology|Radiological Anatomy, Physiology and Pathology|Radiological Physics and Equipment",
+  y3:"Radiological Procedure|Radiological photography and Quality assurance|Radiation Biology and Patients care",
+  y4:"Advanced Radiology and Imaging procedure|Basic Concepts of Radiological Findings"},
+ {n:"Medical Technology (Radiotherapy)",s:"Radiotherapy",t:"Medical Technology",i:"<circle cx='12' cy='12' r='2'/><path d='M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8'/>",
+  a:"Cancer রোগীদের radiation দিয়ে চিকিৎসার পরিকল্পনা ও প্রয়োগে সহায়তা করা।",
+  c:"Radiotherapy Technologist|Treatment Planning Assistant|Dosimetry Assistant|Cancer Care Support|Radiation Safety Officer|Oncology Centre Technologist",
+  w:"Cancer Hospitals|Oncology Centres|Nuclear Medicine Centres|Medical Colleges",f:"B.Sc. in Radiotherapy Technology|M.Sc. in Medical Physics",
+  y2:"Physics|Chemistry|Basic Microbiology and Parasitology|Basic Radiation Physics and Electronics|Basic Clinical Oncology",
+  y3:"Advance Radiation Physics|Radiobiology|Nuclear Medicine, Radiology and Imaging",
+  y4:"Applied Radiotherapy|Radiation Protection and Quality control"},
+ {n:"Physiotherapy",s:"Physiotherapy",t:"Rehabilitation",i:"<circle cx='12' cy='5' r='2'/><path d='M12 8v6M7.5 10l4.5-2 4.5 2M12 14l-3 7M12 14l3 7'/>",
+  a:"ব্যায়াম, electrotherapy ও manual therapy দিয়ে ব্যথা ও শারীরিক অক্ষমতা থেকে রোগীকে সুস্থ করার বিভাগ।",
+  c:"Physiotherapist|Rehabilitation Therapist|Sports Physiotherapist|Pediatric Therapist|Physio Clinic Owner|Home-care Therapist",
+  w:"Hospitals|Rehabilitation Centres|Sports Clubs|NGOs & Private Chambers",f:"B.Sc. in Physiotherapy|M.Sc. / MPH",
+  y2:"Physics|Chemistry|Basic Microbiology and Parasitology|Kinesiology|Therapeutic exercise",
+  y3:"Electrotherapy and Hydrotherapy|Physiotherapy in Medical Conditions|Physiotherapy in Special Surgical Conditions",
+  y4:"Physiotherapy in Special Medical Conditions|Clinical Practice and Professional Ethics"},
+ {n:"Dental Technology",s:"Dental Technology",t:"Dental Care",i:"<path d='M12 6.5C10.5 4.8 6.5 4.3 5.7 7.6c-.7 2.7 1.2 4.7 1.7 7.2.4 2 .7 5.2 2.2 5.2 1.3 0 1-3.3 2.4-3.3s1.1 3.3 2.4 3.3c1.5 0 1.8-3.2 2.2-5.2.5-2.5 2.4-4.5 1.7-7.2C17.5 4.3 13.5 4.8 12 6.5z'/>",
+  a:"Denture, crown, bridge ও orthodontic appliance তৈরির প্রযুক্তি — dentist দের পাশে থেকে কাজ করা।",
+  c:"Dental Technologist|Denture Maker|Crown & Bridge Technician|Orthodontic Appliance Maker|Dental Lab Owner|Dental Assistant",
+  w:"Dental Clinics|Dental Hospitals|Dental Labs|Dental Material Companies",f:"B.Sc. in Dental Technology|Dental Materials Specialisation",
+  y2:"Physics|Chemistry|Basic Microbiology and Parasitology|Chemistry of Dental Materials|Oral and Dental Anatomy",
+  y3:"Partial Denture Prosthesis|Complete Denture Prosthesis|Community Dentistry and Primary Dental Care",
+  y4:"Drugs used is Dental Surgery|Applied Dental Prosthetic"},
+ {n:"Pharmacy",s:"Pharmacy",t:"Medicine Science",i:"<path d='M10.5 20.5 3.5 13.5a4.95 4.95 0 0 1 7-7l7 7a4.95 4.95 0 0 1-7 7zM8.5 8.5l7 7'/>",
+  a:"ওষুধ তৈরি, সংরক্ষণ, বিতরণ ও সঠিক ব্যবহার সম্পর্কিত বিজ্ঞান। রোগী ও ডাক্তারের মাঝে ওষুধ বিষয়ে নির্ভরযোগ্য সেতু।",
+  c:"Pharmacist|Hospital Pharmacist|Drug Inspector|Production / QC Officer|Medical Representative|Pharmacy Owner",
+  w:"Pharmaceutical Companies|Hospitals|Retail Pharmacies|Drug Administration (DGDA)",f:"B.Pharm|M.Pharm",
+  y2:"Physics|Chemistry|Basic Microbiology and Parasitology|Pharmaceutical Chemistry|Pharmacognosy",
+  y3:"Pharmaceutics|Pharmacology|General, Community and Hospital Pharmacy",
+  y4:"Integrated Health Care|Regulatory Pharmacy and Ethics"}
+];
 /* ============================================================ */  
 const $=id=>document.getElementById(id);  
 const svg=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;  
@@ -1096,6 +1108,5 @@ document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>  <script src="lamp-login.js"></script>  
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script src="chat.js"></script>
-<script src="worker.js"></script>
 </body>  
 </html>
