@@ -59,18 +59,18 @@ export default {
 
     const name = String(body.name || user.displayName || "একজন স্টুডেন্ট").slice(0, 100);
     const email = String(user.email || "-").slice(0, 120);
-    const text = String(body.text || "অ্যাডমিনের সঙ্গে কথা বলতে চাই।").slice(0, 1200);
+    const text = String(body.text || "I need admin help").slice(0, 1200);
     const timeText = new Date().toLocaleString("bn-BD", { timeZone: "Asia/Dhaka" });
 
     const msg =
       (body.urgent
-        ? "🔔 আপনার সাথে একজন স্টুডেন্ট চ্যাট করতে চাচ্ছে!\n"
-        : "💬 নতুন চ্যাট বার্তা এসেছে\n") +
-      "👤 নাম: " + name + "\n" +
-      "📧 ইমেইল: " + email + "\n" +
-      "🕒 সময়: " + timeText + "\n\n" +
-      "💬 বার্তা:\n" + text + "\n\n" +
-      "🔗 চ্যাট প্যানেল: " + SITE_LINK;
+        ? "🔔A new student talk to you !\n"
+        : "💬 New chat\n") +
+      "👤 Name: " + name + "\n" +
+      "📧 Email: " + email + "\n" +
+      "🕒 Time: " + timeText + "\n\n" +
+      "💬 Messages:\n" + text + "\n\n" +
+      "🔗 chat panel: " + SITE_LINK;
 
     const tgToken = (env.TG_TOKEN || env.TELEGRAM_BOT_TOKEN || "").trim();
     const tgChatId = (env.TG_CHAT_ID || env.TELEGRAM_CHAT_ID || "").trim();
