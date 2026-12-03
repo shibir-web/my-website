@@ -35,22 +35,22 @@ body.home #chatFab,body:has(#chat.act) #chatFab{display:none}
 .cbox{
   --n-bg:#040a08;
   --n-panel:#07130f;
-  --n-line:rgba(0,229,160,.25);
-  --n-gold-line:rgba(224,184,76,.32);
+  --n-line:rgba(0,229,160,.28);
+  --n-gold-line:rgba(224,184,76,.35);
   --n-neon:#00e5a0;
   --n-gold:#e5be54;
-  --n-tx:#dcf7eb;
-  --n-mu:#76a591;
+  --n-tx:#f2fff9;
+  --n-mu:#9ad8be;
   position:relative;
   background:
-    linear-gradient(180deg,rgba(224,184,76,.04),transparent 18%),
+    linear-gradient(180deg,rgba(224,184,76,.05),transparent 18%),
     var(--n-bg);
   border:1px solid var(--n-line);
   border-radius:20px;overflow:hidden;
   box-shadow:
-    0 0 0 1px rgba(224,184,76,.12),
-    0 16px 46px rgba(0,0,0,.62),
-    0 0 36px rgba(0,229,160,.11);
+    0 0 0 1px rgba(224,184,76,.14),
+    0 16px 46px rgba(0,0,0,.52),
+    0 0 36px rgba(0,229,160,.12);
   color:var(--n-tx);
 }
 
@@ -58,20 +58,20 @@ body.home #chatFab,body:has(#chat.act) #chatFab{display:none}
 .cbox::before{
   content:"";position:absolute;inset:0 0 auto 0;height:2px;z-index:3;pointer-events:none;
   background:linear-gradient(90deg,transparent,var(--n-gold) 25%,var(--n-neon) 50%,var(--n-gold) 75%,transparent);
-  opacity:.75
+  opacity:.8
 }
 
 /* হেডার — হ্যাকিং টার্মিনাল + গোল্ড অ্যাকসেন্ট */
 .chead{
   display:flex;align-items:center;gap:10px;padding:13px 16px;
   background:
-    linear-gradient(90deg,rgba(0,229,160,.12),rgba(7,19,15,.92) 55%,rgba(224,184,76,.11));
+    linear-gradient(90deg,rgba(0,229,160,.14),rgba(7,19,15,.94) 55%,rgba(224,184,76,.12));
   border-bottom:1px solid var(--n-line);
   color:var(--n-neon);
 }
 .chead b{
   flex:1;font-size:15.5px;overflow-wrap:anywhere;letter-spacing:.35px;
-  text-shadow:0 0 12px rgba(0,229,160,.45)
+  color:#ffffff;text-shadow:0 0 12px rgba(0,229,160,.4)
 }
 .chead b::before{
   content:"root@medix:~$ ";
@@ -87,13 +87,13 @@ body.home #chatFab,body:has(#chat.act) #chatFab{display:none}
 
 .chead button{
   all:unset;cursor:pointer;padding:6px 13px;border-radius:99px;
-  border:1px solid rgba(224,184,76,.38);
-  background:rgba(0,229,160,.08);
-  color:var(--n-gold);font-size:12.5px;font-weight:700;
+  border:1px solid rgba(224,184,76,.42);
+  background:rgba(0,229,160,.1);
+  color:#ffd86b;font-size:12.5px;font-weight:700;
   transition:background .2s ease,box-shadow .2s ease,color .2s ease
 }
 .chead button:hover{
-  background:rgba(224,184,76,.16);
+  background:rgba(224,184,76,.18);
   color:var(--n-neon);
   box-shadow:0 0 14px rgba(0,229,160,.3)
 }
@@ -104,7 +104,7 @@ body.home #chatFab,body:has(#chat.act) #chatFab{display:none}
   display:flex;flex-direction:column;gap:10px;
   scrollbar-gutter:stable;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e5be54' stroke-opacity='.055'%3E%3Cpath d='M36 6l8.5 13.5L60 15l-4.5 15.5L69 36l-13.5 5.5L60 57l-15.5-4.5L36 66l-8.5-13.5L12 57l4.5-15.5L3 36l13.5-5.5L12 15l15.5 4.5z'/%3E%3Ccircle cx='36' cy='36' r='11' stroke='%2300e5a0' stroke-opacity='.06'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e5be54' stroke-opacity='.06'%3E%3Cpath d='M36 6l8.5 13.5L60 15l-4.5 15.5L69 36l-13.5 5.5L60 57l-15.5-4.5L36 66l-8.5-13.5L12 57l4.5-15.5L3 36l13.5-5.5L12 15l15.5 4.5z'/%3E%3Ccircle cx='36' cy='36' r='11' stroke='%2300e5a0' stroke-opacity='.065'/%3E%3C/g%3E%3C/svg%3E"),
     linear-gradient(to right,rgba(0,229,160,.03) 1px,transparent 1px),
     linear-gradient(to bottom,rgba(0,229,160,.03) 1px,transparent 1px),
     radial-gradient(115% 65% at 50% 0%,rgba(0,229,160,.09),rgba(224,184,76,.03) 45%,transparent 75%),
@@ -132,15 +132,15 @@ body.home #chatFab,body:has(#chat.act) #chatFab{display:none}
 
 .cm small{
   display:block;font-family:ui-monospace,Consolas,monospace;
-  font-size:10.5px;letter-spacing:.35px;opacity:.72;margin-top:5px
+  font-size:10.5px;letter-spacing:.35px;opacity:.78;margin-top:5px
 }
 
 /* ব্যবহারকারীর মেসেজ (সাইবার এমারেল্ড প্রিমিয়াম) */
 .cm.mine{
   align-self:flex-end;
-  background:linear-gradient(135deg,rgba(0,184,124,.92),rgba(4,78,56,.96));
-  color:#edfff7;
-  border:1px solid rgba(0,229,160,.45);
+  background:linear-gradient(135deg,rgba(0,184,124,.94),rgba(4,78,56,.98));
+  color:#f4fff9;
+  border:1px solid rgba(0,229,160,.5);
   border-bottom-right-radius:4px;
   box-shadow:0 4px 18px rgba(0,229,160,.18),inset 0 1px 0 rgba(255,255,255,.16)
 }
@@ -148,15 +148,15 @@ body.home #chatFab,body:has(#chat.act) #chatFab{display:none}
 /* বট ও অ্যাডমিনের মেসেজ (ডার্ক সাইবার + গোল্ড বর্ডার) */
 .cm.theirs{
   align-self:flex-start;
-  background:linear-gradient(160deg,rgba(9,26,20,.95),rgba(5,15,12,.96));
-  color:var(--n-tx);
-  border:1px solid rgba(0,229,160,.24);
+  background:linear-gradient(160deg,rgba(9,28,22,.96),rgba(5,16,12,.98));
+  color:#f2fff9;
+  border:1px solid rgba(0,229,160,.28);
   border-left:3px solid var(--n-gold);
   border-bottom-left-radius:4px;
-  box-shadow:0 4px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(224,184,76,.12)
+  box-shadow:0 4px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(224,184,76,.14)
 }
 
-/* টাইপিং / লোডিং বাবল (শান্ত পালস, কোনো জাম্প নেই) */
+/* টাইপিং / লোডিং বাবল */
 .cm.theirs[style*="opacity"]{
   border-style:dashed;
   border-left:3px solid var(--n-neon);
@@ -180,38 +180,38 @@ body.home #chatFab,body:has(#chat.act) #chatFab{display:none}
 
 .cempty{
   margin:auto;padding:16px;border-radius:16px;max-width:90%;
-  background:rgba(7,19,15,.72);border:1px dashed rgba(224,184,76,.28);
-  color:var(--n-mu);text-align:center;font-size:14px;line-height:1.7
+  background:rgba(7,24,18,.88);border:1px dashed rgba(224,184,76,.35);
+  color:#b8e7d3;text-align:center;font-size:14px;line-height:1.7
 }
 
 /* চিপস ও অ্যাডমিন বাটন বার */
 .cbox div[style*="border-top"]{
-  background:linear-gradient(180deg,#06110d,#040a08) !important;
+  background:linear-gradient(180deg,#06130e,#040a08) !important;
   border-top:1px solid var(--n-line) !important
 }
 .cbox div[style*="border-top"] button{
-  background:rgba(0,229,160,.07) !important;
+  background:rgba(0,229,160,.08) !important;
   color:var(--n-neon) !important;
-  border:1px solid rgba(0,229,160,.28) !important;
+  border:1px solid rgba(0,229,160,.3) !important;
   transition:background .18s ease,border-color .18s ease,box-shadow .18s ease !important
 }
 .cbox div[style*="border-top"] button:hover{
-  background:rgba(224,184,76,.14) !important;
-  border-color:rgba(224,184,76,.55) !important;
-  color:var(--n-gold) !important;
+  background:rgba(224,184,76,.15) !important;
+  border-color:rgba(224,184,76,.58) !important;
+  color:#ffd86b !important;
   box-shadow:0 0 12px rgba(224,184,76,.22) !important
 }
 
 /* অ্যাডমিন বাটন — গোল্ড-এমারেল্ড হাইলাইট */
 #cTalk{
-  background:linear-gradient(135deg,rgba(224,184,76,.18),rgba(0,229,160,.08)) !important;
-  color:var(--n-gold) !important;
-  border:1px solid rgba(224,184,76,.58) !important;
+  background:linear-gradient(135deg,rgba(224,184,76,.2),rgba(0,229,160,.1)) !important;
+  color:#ffd86b !important;
+  border:1px solid rgba(224,184,76,.62) !important;
   letter-spacing:.25px;
   text-shadow:0 0 10px rgba(224,184,76,.3)
 }
 #cTalk:hover{
-  background:linear-gradient(135deg,rgba(224,184,76,.28),rgba(0,229,160,.14)) !important;
+  background:linear-gradient(135deg,rgba(224,184,76,.3),rgba(0,229,160,.16)) !important;
   box-shadow:0 0 18px rgba(224,184,76,.35) !important
 }
 
@@ -223,15 +223,15 @@ body.home #chatFab,body:has(#chat.act) #chatFab{display:none}
 }
 .cform input{
   flex:1;min-width:0;padding:12px 14px;border-radius:14px;
-  border:1px solid rgba(0,229,160,.26);
-  background:#07130f;color:var(--n-tx);
+  border:1px solid rgba(0,229,160,.28);
+  background:#071510;color:#f2fff9;
   font:inherit;font-size:15.5px;outline:none;
   caret-color:var(--n-gold);
   transition:border-color .18s ease,box-shadow .18s ease
 }
-.cform input::placeholder{color:var(--n-mu)}
+.cform input::placeholder{color:#8ac7ae}
 .cform input:focus{
-  border-color:rgba(224,184,76,.65);
+  border-color:rgba(224,184,76,.68);
   box-shadow:0 0 0 2px rgba(0,229,160,.14),0 0 14px rgba(224,184,76,.18)
 }
 .cform button{
@@ -247,32 +247,43 @@ body.home #chatFab,body:has(#chat.act) #chatFab{display:none}
 }
 .cform button:active{filter:brightness(.95)}
 
-/* অ্যাডমিন ইনবক্স */
+/* অ্যাডমিন ইনবক্স — স্পষ্ট ও হাই-কনট্রাস্ট */
 .citem{
-  display:flex;align-items:center;gap:12px;padding:13px 14px;margin-bottom:8px;
+  display:flex;align-items:center;gap:12px;padding:13px 15px;margin-bottom:10px;
   border-radius:16px;
-  background:linear-gradient(145deg,rgba(8,24,18,.9),rgba(5,14,11,.94));
-  border:1px solid rgba(0,229,160,.24);color:var(--n-tx);
-  cursor:pointer;transition:border-color .18s ease,box-shadow .18s ease
+  background:linear-gradient(135deg,#07241b,#04140f);
+  border:1px solid rgba(0,229,160,.45);
+  color:#f2fff9;
+  cursor:pointer;
+  box-shadow:0 6px 16px rgba(0,0,0,.18);
+  transition:border-color .18s ease,box-shadow .18s ease,transform .15s ease
 }
 .citem:hover{
-  border-color:rgba(224,184,76,.48);
-  box-shadow:0 0 16px rgba(0,229,160,.18)
+  border-color:#e5be54;
+  box-shadow:0 8px 20px rgba(0,229,160,.25);
+  transform:translateY(-1px)
 }
 .citem.un{
-  border-color:rgba(224,184,76,.75);
-  background:linear-gradient(145deg,rgba(224,184,76,.12),rgba(8,24,18,.92));
-  box-shadow:0 0 16px rgba(224,184,76,.22)
+  border:1.5px solid #e5be54;
+  background:linear-gradient(135deg,#0c3326,#061c15);
+  box-shadow:0 6px 20px rgba(229,190,84,.28)
 }
 .citem .cm2{flex:1;min-width:0}
-.citem b{display:block;font-size:15.5px;overflow-wrap:anywhere;color:var(--n-tx)}
+.citem b{
+  display:block;font-size:15.5px;font-weight:700;
+  color:#ffffff !important;
+  overflow-wrap:anywhere
+}
 .citem small{
-  display:block;color:var(--n-mu);font-size:12.5px;
+  display:block;font-size:12.5px;margin-top:3px;
+  color:#a7e7ce !important;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 }
 .citem time{
   font-family:ui-monospace,Consolas,monospace;
-  font-size:11.5px;color:var(--n-gold);white-space:nowrap
+  font-size:11.5px;font-weight:600;
+  color:#ffd86b !important;
+  white-space:nowrap
 }
 
 @media (prefers-reduced-motion:reduce){
