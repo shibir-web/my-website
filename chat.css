@@ -1,11 +1,11 @@
-/* ===== MEDIX FORUM — Cyber-Islamic Premium Chat ===== */
+/* ===== MEDIX FORUM — Cyber-Islamic Light & Gold Theme ===== */
 
 .chat-badge{
   display:none;min-width:20px;height:20px;padding:0 6px;border-radius:99px;
-  background:linear-gradient(135deg,#ff3b5c,#c81d40);color:#fff;
+  background:linear-gradient(135deg,#dc2626,#991b1b);color:#ffffff;
   font:700 12px/20px ui-monospace,Consolas,monospace;text-align:center;
   font-style:normal;margin-left:6px;
-  box-shadow:0 0 12px rgba(255,59,92,.65),inset 0 1px 0 rgba(255,255,255,.25)
+  box-shadow:0 3px 10px rgba(220,38,38,.3)
 }
 
 /* ভাসমান চ্যাট বাটন */
@@ -13,112 +13,109 @@
   position:fixed;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 92px);z-index:55;
   width:56px;height:56px;border-radius:50%;display:grid;place-items:center;
   font-size:24px;text-decoration:none;
-  background:radial-gradient(circle at 30% 25%,rgba(224,184,76,.22),transparent 55%),
-             linear-gradient(145deg,#00b87c,#042e22 75%);
-  border:1px solid rgba(224,184,76,.48);
-  box-shadow:0 0 0 1px rgba(0,229,160,.45),0 0 24px rgba(0,229,160,.35),0 10px 26px rgba(0,0,0,.55);
+  background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.35),transparent 55%),
+             linear-gradient(145deg,#10895c,#064e3b);
+  border:1.5px solid #d4af37;
+  box-shadow:0 8px 24px rgba(6,78,59,.28),0 0 0 3px rgba(212,175,55,.16);
   transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .25s ease;
   animation:nxFab 3s ease-in-out infinite
 }
 #chatFab:hover{
   transform:translateY(-2px) scale(1.03);
-  box-shadow:0 0 0 1px rgba(224,184,76,.75),0 0 30px rgba(0,229,160,.55),0 12px 28px rgba(0,0,0,.6)
+  box-shadow:0 10px 28px rgba(6,78,59,.36),0 0 0 4px rgba(212,175,55,.26)
 }
 @keyframes nxFab{
-  0%,100%{box-shadow:0 0 0 1px rgba(0,229,160,.45),0 0 22px rgba(0,229,160,.35),0 10px 26px rgba(0,0,0,.55)}
-  50%{box-shadow:0 0 0 1px rgba(224,184,76,.7),0 0 32px rgba(0,229,160,.6),0 10px 26px rgba(0,0,0,.55)}
+  0%,100%{box-shadow:0 8px 24px rgba(6,78,59,.28),0 0 0 3px rgba(212,175,55,.16)}
+  50%{box-shadow:0 10px 28px rgba(6,78,59,.36),0 0 0 5px rgba(212,175,55,.28)}
 }
 #chatFab .chat-badge{position:absolute;top:-4px;right:-4px;margin:0}
 body.home #chatFab,body:has(#chat.act) #chatFab{display:none}
 
-/* মূল চ্যাট বক্স — প্রিমিয়াম সাইবার-ইসলামিক ফ্রেম */
+/* মূল চ্যাট বক্স — প্রিমিয়াম লাইট এমারেল্ড + গোল্ড ফ্রেম */
 .cbox{
-  --n-bg:#040a08;
-  --n-panel:#07130f;
-  --n-line:rgba(0,229,160,.28);
-  --n-gold-line:rgba(224,184,76,.35);
-  --n-neon:#00e5a0;
-  --n-gold:#e5be54;
-  --n-tx:#f2fff9;
-  --n-mu:#9ad8be;
+  --n-bg:#faf8f2;
+  --n-panel:#f1f7f4;
+  --n-line:rgba(15,118,110,.22);
+  --n-gold-line:rgba(180,138,40,.42);
+  --n-emerald:#0b5d43;
+  --n-emerald-bright:#0f8a63;
+  --n-gold:#b48a28;
+  --n-tx:#0f241c;
+  --n-mu:#48695c;
   position:relative;
   background:
-    linear-gradient(180deg,rgba(224,184,76,.05),transparent 18%),
+    linear-gradient(180deg,rgba(212,175,55,.08),transparent 20%),
     var(--n-bg);
-  border:1px solid var(--n-line);
+  border:1px solid var(--n-gold-line);
   border-radius:20px;overflow:hidden;
-  box-shadow:
-    0 0 0 1px rgba(224,184,76,.14),
-    0 16px 46px rgba(0,0,0,.52),
-    0 0 36px rgba(0,229,160,.12);
+  box-shadow:0 14px 36px rgba(15,36,28,.12);
   color:var(--n-tx);
 }
 
-/* টপ গোল্ড-নিয়ন প্রিমিয়াম স্ট্রিপ */
+/* টপ গোল্ড-এমারেল্ড প্রিমিয়াম স্ট্রিপ */
 .cbox::before{
-  content:"";position:absolute;inset:0 0 auto 0;height:2px;z-index:3;pointer-events:none;
-  background:linear-gradient(90deg,transparent,var(--n-gold) 25%,var(--n-neon) 50%,var(--n-gold) 75%,transparent);
-  opacity:.8
+  content:"";position:absolute;inset:0 0 auto 0;height:2.5px;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--n-gold) 25%,var(--n-emerald-bright) 50%,var(--n-gold) 75%,transparent);
+  opacity:.85
 }
 
-/* হেডার — হ্যাকিং টার্মিনাল + গোল্ড অ্যাকসেন্ট */
+/* হেডার — সাইবার টার্মিনাল প্রম্পট + গোল্ড অ্যাকসেন্ট */
 .chead{
   display:flex;align-items:center;gap:10px;padding:13px 16px;
-  background:
-    linear-gradient(90deg,rgba(0,229,160,.14),rgba(7,19,15,.94) 55%,rgba(224,184,76,.12));
+  background:linear-gradient(90deg,#e9f5ef 0%,#f6f2e6 55%,#e6f2ec 100%);
   border-bottom:1px solid var(--n-line);
-  color:var(--n-neon);
+  color:var(--n-emerald);
 }
 .chead b{
-  flex:1;font-size:15.5px;overflow-wrap:anywhere;letter-spacing:.35px;
-  color:#ffffff;text-shadow:0 0 12px rgba(0,229,160,.4)
+  flex:1;font-size:15.5px;overflow-wrap:anywhere;letter-spacing:.25px;
+  color:#093627
 }
 .chead b::before{
-  content:"root@medix:~$ ";
+  content:"medix@live:~$ ";
   font-family:ui-monospace,Consolas,monospace;
-  font-size:12.5px;font-weight:700;
-  color:var(--n-gold);text-shadow:0 0 10px rgba(224,184,76,.35)
+  font-size:12px;font-weight:700;
+  color:var(--n-gold)
 }
 .chead b::after{
-  content:"█";margin-left:5px;font-size:13px;
-  color:var(--n-neon);animation:nxBlink 1.05s steps(1) infinite
+  content:"▌";margin-left:4px;font-size:13px;
+  color:var(--n-emerald-bright);animation:nxBlink 1.05s steps(1) infinite
 }
 @keyframes nxBlink{50%{opacity:0}}
 
 .chead button{
   all:unset;cursor:pointer;padding:6px 13px;border-radius:99px;
-  border:1px solid rgba(224,184,76,.42);
-  background:rgba(0,229,160,.1);
-  color:#ffd86b;font-size:12.5px;font-weight:700;
-  transition:background .2s ease,box-shadow .2s ease,color .2s ease
+  border:1px solid rgba(180,138,40,.45);
+  background:#ffffff;
+  color:#0b5d43;font-size:12.5px;font-weight:700;
+  box-shadow:0 2px 6px rgba(15,36,28,.06);
+  transition:background .18s ease,border-color .18s ease,color .18s ease
 }
 .chead button:hover{
-  background:rgba(224,184,76,.18);
-  color:var(--n-neon);
-  box-shadow:0 0 14px rgba(0,229,160,.3)
+  background:#0b5d43;
+  border-color:#0b5d43;
+  color:#ffffff
 }
 
-/* মেসেজ এলাকা — ইসলামিক জ্যামিতিক মোটিফ + গ্রিড */
+/* মেসেজ এলাকা — ইসলামিক জ্যামিতিক মোটিফ + সূক্ষ্ম সাইবার গ্রিড */
 #cMsgs{
   height:min(60vh,520px);min-height:300px;overflow-y:auto;padding:15px;
   display:flex;flex-direction:column;gap:10px;
   scrollbar-gutter:stable;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23e5be54' stroke-opacity='.06'%3E%3Cpath d='M36 6l8.5 13.5L60 15l-4.5 15.5L69 36l-13.5 5.5L60 57l-15.5-4.5L36 66l-8.5-13.5L12 57l4.5-15.5L3 36l13.5-5.5L12 15l15.5 4.5z'/%3E%3Ccircle cx='36' cy='36' r='11' stroke='%2300e5a0' stroke-opacity='.065'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(to right,rgba(0,229,160,.03) 1px,transparent 1px),
-    linear-gradient(to bottom,rgba(0,229,160,.03) 1px,transparent 1px),
-    radial-gradient(115% 65% at 50% 0%,rgba(0,229,160,.09),rgba(224,184,76,.03) 45%,transparent 75%),
-    #040a08;
-  background-size:72px 72px,24px 24px,24px 24px,100% 100%,100% 100%;
-  scrollbar-width:thin;scrollbar-color:rgba(0,229,160,.55) transparent;
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23b48a28' stroke-opacity='.07'%3E%3Cpath d='M36 6l8.5 13.5L60 15l-4.5 15.5L69 36l-13.5 5.5L60 57l-15.5-4.5L36 66l-8.5-13.5L12 57l4.5-15.5L3 36l13.5-5.5L12 15l15.5 4.5z'/%3E%3Ccircle cx='36' cy='36' r='11' stroke='%230f8a63' stroke-opacity='.065'/%3E%3C/g%3E%3C/svg%3E"),
+    linear-gradient(to right,rgba(15,138,99,.035) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(15,138,99,.035) 1px,transparent 1px),
+    #fbf9f3;
+  background-size:72px 72px,24px 24px,24px 24px,100% 100%;
+  scrollbar-width:thin;scrollbar-color:rgba(15,138,99,.45) transparent;
 }
 #cMsgs::-webkit-scrollbar{width:6px}
 #cMsgs::-webkit-scrollbar-thumb{
-  background:linear-gradient(180deg,var(--n-gold),var(--n-neon));
+  background:linear-gradient(180deg,var(--n-gold),var(--n-emerald-bright));
   border-radius:99px
 }
 
-/* মেসেজ বাবল — কাঁপাকাঁপি ছাড়া স্মুথ এন্ট্রি */
+/* মেসেজ বাবল — কাঁপাকাঁপি ছাড়া স্মুথ এন্ট্রি */
 .cm{
   max-width:82%;padding:11px 15px;border-radius:16px;
   font-size:15px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap;
@@ -132,157 +129,160 @@ body.home #chatFab,body:has(#chat.act) #chatFab{display:none}
 
 .cm small{
   display:block;font-family:ui-monospace,Consolas,monospace;
-  font-size:10.5px;letter-spacing:.35px;opacity:.78;margin-top:5px
+  font-size:10.5px;letter-spacing:.3px;opacity:.75;margin-top:5px
 }
 
-/* ব্যবহারকারীর মেসেজ (সাইবার এমারেল্ড প্রিমিয়াম) */
+/* ব্যবহারকারীর মেসেজ (গাঢ় এমারেল্ড প্রিমিয়াম) */
 .cm.mine{
   align-self:flex-end;
-  background:linear-gradient(135deg,rgba(0,184,124,.94),rgba(4,78,56,.98));
-  color:#f4fff9;
-  border:1px solid rgba(0,229,160,.5);
+  background:linear-gradient(135deg,#0f8a63,#095c42);
+  color:#ffffff;
+  border:1px solid rgba(15,138,99,.55);
   border-bottom-right-radius:4px;
-  box-shadow:0 4px 18px rgba(0,229,160,.18),inset 0 1px 0 rgba(255,255,255,.16)
+  box-shadow:0 4px 14px rgba(9,92,66,.2)
 }
 
-/* বট ও অ্যাডমিনের মেসেজ (ডার্ক সাইবার + গোল্ড বর্ডার) */
+/* বট ও অ্যাডমিনের মেসেজ (ক্রিম-সাদা + গোল্ড বর্ডার) */
 .cm.theirs{
   align-self:flex-start;
-  background:linear-gradient(160deg,rgba(9,28,22,.96),rgba(5,16,12,.98));
-  color:#f2fff9;
-  border:1px solid rgba(0,229,160,.28);
-  border-left:3px solid var(--n-gold);
+  background:#ffffff;
+  color:#0f241c;
+  border:1px solid rgba(15,118,110,.22);
+  border-left:3.5px solid var(--n-gold);
   border-bottom-left-radius:4px;
-  box-shadow:0 4px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(224,184,76,.14)
+  box-shadow:0 3px 12px rgba(15,36,28,.08)
 }
 
 /* টাইপিং / লোডিং বাবল */
 .cm.theirs[style*="opacity"]{
   border-style:dashed;
-  border-left:3px solid var(--n-neon);
+  border-left:3.5px solid var(--n-emerald-bright);
   animation:nxPulse 1.6s ease-in-out infinite
 }
 @keyframes nxPulse{
   0%,100%{opacity:.85}
-  50%{opacity:.42}
+  50%{opacity:.45}
 }
 
 /* ডিলিট বাটন */
 .cm .cx{
   all:unset;cursor:pointer;position:absolute;top:-7px;right:-7px;
   width:20px;height:20px;border-radius:50%;
-  background:#e11d48;color:#fff;text-align:center;
+  background:#dc2626;color:#ffffff;text-align:center;
   font-size:13px;line-height:20px;
-  box-shadow:0 2px 8px rgba(0,0,0,.45);
+  box-shadow:0 2px 6px rgba(0,0,0,.22);
   transition:transform .15s ease
 }
 .cm .cx:hover{transform:scale(1.08)}
 
 .cempty{
   margin:auto;padding:16px;border-radius:16px;max-width:90%;
-  background:rgba(7,24,18,.88);border:1px dashed rgba(224,184,76,.35);
-  color:#b8e7d3;text-align:center;font-size:14px;line-height:1.7
+  background:#ffffff;border:1px dashed rgba(180,138,40,.45);
+  color:#3c5c4f;text-align:center;font-size:14px;line-height:1.7
 }
 
 /* চিপস ও অ্যাডমিন বাটন বার */
 .cbox div[style*="border-top"]{
-  background:linear-gradient(180deg,#06130e,#040a08) !important;
-  border-top:1px solid var(--n-line) !important
+  background:#f4f8f5 !important;
+  border-top:1px solid rgba(15,118,110,.18) !important
 }
 .cbox div[style*="border-top"] button{
-  background:rgba(0,229,160,.08) !important;
-  color:var(--n-neon) !important;
-  border:1px solid rgba(0,229,160,.3) !important;
-  transition:background .18s ease,border-color .18s ease,box-shadow .18s ease !important
+  background:#ffffff !important;
+  color:#095c42 !important;
+  border:1px solid rgba(15,118,110,.28) !important;
+  transition:background .18s ease,border-color .18s ease,color .18s ease !important
 }
 .cbox div[style*="border-top"] button:hover{
-  background:rgba(224,184,76,.15) !important;
-  border-color:rgba(224,184,76,.58) !important;
-  color:#ffd86b !important;
-  box-shadow:0 0 12px rgba(224,184,76,.22) !important
+  background:#e6f4ee !important;
+  border-color:#b48a28 !important;
+  color:#073d2c !important
 }
 
 /* অ্যাডমিন বাটন — গোল্ড-এমারেল্ড হাইলাইট */
 #cTalk{
-  background:linear-gradient(135deg,rgba(224,184,76,.2),rgba(0,229,160,.1)) !important;
-  color:#ffd86b !important;
-  border:1px solid rgba(224,184,76,.62) !important;
-  letter-spacing:.25px;
-  text-shadow:0 0 10px rgba(224,184,76,.3)
+  background:linear-gradient(135deg,#fff8e3,#f3e5b8) !important;
+  color:#6b4e08 !important;
+  border:1px solid rgba(180,138,40,.65) !important;
+  font-weight:700 !important
 }
 #cTalk:hover{
-  background:linear-gradient(135deg,rgba(224,184,76,.3),rgba(0,229,160,.16)) !important;
-  box-shadow:0 0 18px rgba(224,184,76,.35) !important
+  background:linear-gradient(135deg,#f8ecc6,#ebd591) !important
 }
 
 /* ইনপুট ও সেন্ড */
 .cform{
   display:flex;gap:8px;padding:11px 12px;
-  border-top:1px solid var(--n-line);
-  background:#040a08
+  border-top:1px solid rgba(15,118,110,.18);
+  background:#f7faf8
 }
 .cform input{
   flex:1;min-width:0;padding:12px 14px;border-radius:14px;
-  border:1px solid rgba(0,229,160,.28);
-  background:#071510;color:#f2fff9;
+  border:1px solid rgba(15,118,110,.28);
+  background:#ffffff;color:#0f241c;
   font:inherit;font-size:15.5px;outline:none;
-  caret-color:var(--n-gold);
+  caret-color:#0f8a63;
   transition:border-color .18s ease,box-shadow .18s ease
 }
-.cform input::placeholder{color:#8ac7ae}
+.cform input::placeholder{color:#678779}
 .cform input:focus{
-  border-color:rgba(224,184,76,.68);
-  box-shadow:0 0 0 2px rgba(0,229,160,.14),0 0 14px rgba(224,184,76,.18)
+  border-color:#b48a28;
+  box-shadow:0 0 0 3px rgba(15,138,99,.12)
 }
 .cform button{
   all:unset;cursor:pointer;padding:0 19px;border-radius:14px;
-  background:linear-gradient(135deg,#00e5a0,#009e6d);
-  color:#03150e;font-weight:800;letter-spacing:.2px;
-  box-shadow:0 0 16px rgba(0,229,160,.35),inset 0 1px 0 rgba(255,255,255,.35);
-  transition:filter .18s ease,box-shadow .18s ease
+  background:linear-gradient(135deg,#10946a,#086346);
+  color:#ffffff;font-weight:700;letter-spacing:.2px;
+  box-shadow:0 4px 12px rgba(8,99,70,.24);
+  transition:filter .18s ease
 }
-.cform button:hover{
-  filter:brightness(1.07);
-  box-shadow:0 0 22px rgba(0,229,160,.55)
-}
+.cform button:hover{filter:brightness(1.06)}
 .cform button:active{filter:brightness(.95)}
 
-/* অ্যাডমিন ইনবক্স — স্পষ্ট ও হাই-কনট্রাস্ট */
+/* অ্যাডমিন ইনবক্স — পরিষ্কার লাইট কার্ড + গোল্ড ও এমারেল্ড অ্যাকসেন্ট */
+#cList .citem,
 .citem{
   display:flex;align-items:center;gap:12px;padding:13px 15px;margin-bottom:10px;
   border-radius:16px;
-  background:linear-gradient(135deg,#07241b,#04140f);
-  border:1px solid rgba(0,229,160,.45);
-  color:#f2fff9;
+  background:#ffffff !important;
+  border:1px solid rgba(15,118,110,.24) !important;
+  color:#0f241c !important;
   cursor:pointer;
-  box-shadow:0 6px 16px rgba(0,0,0,.18);
+  box-shadow:0 4px 14px rgba(15,36,28,.07) !important;
+  opacity:1 !important;
   transition:border-color .18s ease,box-shadow .18s ease,transform .15s ease
 }
+#cList .citem:hover,
 .citem:hover{
-  border-color:#e5be54;
-  box-shadow:0 8px 20px rgba(0,229,160,.25);
+  border-color:#b48a28 !important;
+  box-shadow:0 6px 18px rgba(15,118,110,.14) !important;
   transform:translateY(-1px)
 }
+#cList .citem.un,
 .citem.un{
-  border:1.5px solid #e5be54;
-  background:linear-gradient(135deg,#0c3326,#061c15);
-  box-shadow:0 6px 20px rgba(229,190,84,.28)
+  border:1.5px solid #c99b2e !important;
+  background:linear-gradient(135deg,#fffdf5,#f2fbf6) !important;
+  box-shadow:0 6px 18px rgba(180,138,40,.18) !important
 }
 .citem .cm2{flex:1;min-width:0}
+#cList .citem *,
+.citem *{opacity:1 !important}
+#cList .citem b,
 .citem b{
   display:block;font-size:15.5px;font-weight:700;
-  color:#ffffff !important;
+  color:#093627 !important;
   overflow-wrap:anywhere
 }
+#cList .citem small,
 .citem small{
   display:block;font-size:12.5px;margin-top:3px;
-  color:#a7e7ce !important;
+  color:#48695c !important;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis
 }
+#cList .citem time,
 .citem time{
   font-family:ui-monospace,Consolas,monospace;
-  font-size:11.5px;font-weight:600;
-  color:#ffd86b !important;
+  font-size:11.5px;font-weight:700;
+  color:#9c7418 !important;
   white-space:nowrap
 }
 
