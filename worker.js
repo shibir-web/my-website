@@ -1,105 +1,179 @@
-/* Cloudflare Worker: sends a Telegram alert when a signed-in user messages the admin.
-   Secrets in Cloudflare (Settings > Variables and Secrets):
-   TG_TOKEN / TELEGRAM_BOT_TOKEN  and  TG_CHAT_ID / TELEGRAM_CHAT_ID */
-const FIREBASE_API_KEY = "AIzaSyBOcqP74z2N5bxTKes4xfQmsPW5eGk5R0s";
-const ALLOWED_ORIGIN   = "https://shibir-web.github.io";
-const SITE_LINK        = "https://shibir-web.github.io/my-website/#chat";
-
 export default {
-  async fetch(req, env) {
-    const cors = {
-      "Access-Control-Allow-Origin": ALLOWED_ORIGIN,
-      "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  async fetch(request, env) {
+    const allowedOrigin = (env.ALLOWED_ORIGIN || "https://shibir-web.github.io").trim();
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": allowedOrigin,
       "Access-Control-Allow-Methods": "POST, OPTIONS",
-      "Vary": "Origin"
+      "Access-Control-Allow-Headers": "Content-Type, Authorization",
     };
+    const json = (obj, status = 200) =>
+      new Response(JSON.stringify(obj), {
+        status,
+        headers: { ...corsHeaders, "Content-Type": "application/json" },
+      });
 
-    if (req.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: cors });
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: corsHeaders });
+    }
+    if (request.method !== "POST") {
+      return json({ ok: false, error: "Method not allowed" }, 405);
     }
 
-    if (req.method !== "POST") {
-      return new Response("Not found", { status: 404, headers: cors });
-    }
-
-    if (req.headers.get("Origin") !== ALLOWED_ORIGIN) {
-      return new Response("Forbidden", { status: 403, headers: cors });
-    }
-
-    // 1) Only real, signed-in users of your Firebase project are accepted
-    const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
-    if (!token) {
-      return new Response("Unauthorized", { status: 401, headers: cors });
-    }
-
-    const v = await fetch(
-      "https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=" + FIREBASE_API_KEY,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ idToken: token })
-      }
-    );
-
-    if (!v.ok) {
-      return new Response("Unauthorized", { status: 401, headers: cors });
-    }
-
-    const dataJson = await v.json().catch(() => ({}));
-    const user = (dataJson.users || [])[0];
-    if (!user) {
-      return new Response("Unauthorized", { status: 401, headers: cors });
-    }
-
-    // 2) Build and send the Telegram message
-    let body = {};
     try {
-      body = await req.json();
-    } catch (e) {}
+      const data = await request.json().catch(() => ({}));
+      const timeText = new Date().toLocaleString("bn-BD", { timeZone: "Asia/Dhaka" });
+      const studentName = data.studentName || data.name || "একজন স্টুডেন্ট";
+      const studentEmail = data.studentEmail || data.email || "";
 
-    const name = String(body.name || user.displayName || "একজন স্টুডেন্ট").slice(0, 100);
-    const email = String(user.email || "-").slice(0, 120);
-    const text = String(body.text || "অ্যাডমিনের সঙ্গে কথা বলতে চাই।").slice(0, 1200);
-    const timeText = new Date().toLocaleString("bn-BD", { timeZone: "Asia/Dhaka" });
+      const buildTelegramMessage = (customText = "") => {
+        if (customText && String(customText).trim()) return String(customText).trim();
+        let msg = `🔔 আপনার সাথে একজন স্টুডেন্ট চ্যাট করতে চাচ্ছে!\n👤 নাম: ${studentName}\n`;
+        if (studentEmail) msg += `📧 ইমেইল: ${studentEmail}\n`;
+        msg += `🕒 সময়: ${timeText}`;
+        return msg;
+      };
 
-    const msg =
-      (body.urgent
-        ? "🔔 আপনার সাথে একজন স্টুডেন্ট চ্যাট করতে চাচ্ছে!\n"
-        : "💬 নতুন চ্যাট বার্তা এসেছে\n") +
-      "👤 নাম: " + name + "\n" +
-      "📧 ইমেইল: " + email + "\n" +
-      "🕒 সময়: " + timeText + "\n\n" +
-      "💬 বার্তা:\n" + text + "\n\n" +
-      "🔗 চ্যাট প্যানেল: " + SITE_LINK;
+      const sendToTelegram = async (textToSend) => {
+        const token = (env.TELEGRAM_BOT_TOKEN || "").trim();
+        const chatId = (env.TELEGRAM_CHAT_ID || "").trim();
+        if (!token || !chatId) return { ok: false, error: "Missing token or chat id" };
 
-    const tgToken = (env.TG_TOKEN || env.TELEGRAM_BOT_TOKEN || "").trim();
-    const tgChatId = (env.TG_CHAT_ID || env.TELEGRAM_CHAT_ID || "").trim();
+        const tgRes = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text: textToSend }),
+        });
+        const tgBody = await tgRes.text();
+        if (!tgRes.ok) {
+          console.error("Telegram API Error:", tgRes.status, tgBody);
+          return { ok: false, status: tgRes.status, error: tgBody };
+        }
+        return { ok: true };
+      };
 
-    if (!tgToken || !tgChatId) {
-      return new Response(
-        JSON.stringify({ ok: false, error: "Missing Telegram token or chat ID" }),
-        { status: 500, headers: { ...cors, "Content-Type": "application/json" } }
-      );
-    }
-
-    const tg = await fetch("https://api.telegram.org/bot" + tgToken + "/sendMessage", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        chat_id: tgChatId,
-        text: msg,
-        disable_web_page_preview: true
-      })
-    });
-
-    const tgText = await tg.text().catch(() => "");
-
-    return new Response(
-      JSON.stringify({ ok: tg.ok, telegram: tg.ok ? undefined : tgText }),
-      {
-        status: tg.ok ? 200 : 502,
-        headers: { ...cors, "Content-Type": "application/json" }
+      // ---- অ্যাডমিনকে টেলিগ্রামে নোটিফাই ----
+      if (data.mode === "telegram" || data.mode === "admin_alert" || data.notifyAdmin === true) {
+        const tgResult = await sendToTelegram(buildTelegramMessage(data.text));
+        if (!tgResult.ok) {
+          return json(
+            { ok: false, telegramStatus: tgResult.status, telegramError: tgResult.error },
+            502
+          );
+        }
+        return json({ ok: true, channel: "telegram" });
       }
-    );
-  }
+
+      // ---- AI চ্যাট ----
+      const userPrompt = String(data.message || data.prompt || data.text || "").trim();
+      if (!userPrompt) return json({ ok: false, error: "Empty message" }, 400);
+
+      const geminiApiKey = (env.GEMINI_API_KEY || "").trim();
+
+      const defaultSystemPrompt =
+        "তুমি Cornea Help Center-এর বন্ধুসুলভ AI সহকারী। ছাত্রছাত্রীরা তোমাকে যেকোনো প্রশ্ন করতে পারে। " +
+        "ওয়েবসাইটে বিভাগসমূহ, বিষয় ও বই, ৩ডি মডেল, সাপ্তাহিক পরীক্ষা, নোটিশ ও যোগাযোগ সেকশন আছে; " +
+        "প্রাসঙ্গিক হলে সেদিকে পথ দেখাও। উত্তর দাও সহজ, স্পষ্ট ও আন্তরিক বাংলায়, একজন বন্ধুর মতো, সংক্ষেপে। " +
+        "কোনো তথ্য নিশ্চিত না জানলে বানিয়ে বলবে না; বলবে 'এটা নিয়ে অ্যাডমিনের সাথে কথা বললে ভালো হবে' " +
+        "এবং 'অ্যাডমিনের সাথে কথা বলুন' বাটন চাপতে বলবে।";
+
+      const systemInstruction = String(data.systemPrompt || "").trim() || defaultSystemPrompt;
+
+      // আগের কথোপকথন (ঐচ্ছিক): history = [{role:"user"|"bot", text:"..."}]
+      const contents = [];
+      if (Array.isArray(data.history)) {
+        for (const h of data.history.slice(-10)) {
+          const t = String(h?.text || "").trim();
+          if (!t) continue;
+          contents.push({
+            role: h.role === "user" ? "user" : "model",
+            parts: [{ text: t }],
+          });
+        }
+      }
+      // শেষ প্রশ্নটা history-তে থাকলে বাদ দাও (নইলে দুবার যায়)
+      while (
+        contents.length &&
+        contents[contents.length - 1].role === "user" &&
+        contents[contents.length - 1].parts[0].text === userPrompt
+      ) {
+        contents.pop();
+      }
+      // history অবশ্যই user দিয়ে শুরু হতে হবে
+      while (contents.length && contents[0].role !== "user") {
+        contents.shift();
+      }
+      contents.push({ role: "user", parts: [{ text: userPrompt }] });
+
+      const candidateModels = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-2.5-flash"];
+      let lastError = "";
+
+      if (geminiApiKey) {
+        for (const modelName of candidateModels) {
+          try {
+            const geminiRes = await fetch(
+              `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`,
+              {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  "x-goog-api-key": geminiApiKey,
+                },
+                body: JSON.stringify({
+                  systemInstruction: { parts: [{ text: systemInstruction }] },
+                  contents,
+                }),
+              }
+            );
+
+            const geminiData = await geminiRes.json().catch(() => ({}));
+
+            if (geminiRes.ok) {
+              const aiReply =
+                geminiData?.candidates?.[0]?.content?.parts
+                  ?.map((p) => p?.text || "")
+                  .join("")
+                  .trim() || "";
+
+              if (aiReply) {
+                return json({
+                  ok: true,
+                  source: "gemini",
+                  model: modelName,
+                  reply: aiReply,
+                  text: aiReply,
+                });
+              }
+              lastError = `${modelName}: empty reply`;
+            } else {
+              lastError = `${modelName}: ${geminiRes.status} ${geminiData?.error?.message || ""}`;
+              console.error(`Gemini API Error (${modelName}):`, geminiRes.status, JSON.stringify(geminiData));
+            }
+          } catch (geminiErr) {
+            lastError = `${modelName}: ${geminiErr.message}`;
+            console.error(`Gemini Fetch Error (${modelName}):`, geminiErr.message);
+          }
+        }
+      } else {
+        lastError = "GEMINI_API_KEY missing";
+        console.error("GEMINI_API_KEY is missing in Worker secrets");
+      }
+
+      // ---- ফলব্যাক: AI ফেল করলে অ্যাডমিনকে জানাও ----
+      const fallbackText =
+        `📩 ওয়েবসাইট চ্যাটবট প্রশ্ন (AI ফলব্যাক):\n👤 নাম: ${studentName}\n❓ প্রশ্ন: ${userPrompt}\n🕒 সময়: ${timeText}`;
+      const tgFallback = await sendToTelegram(fallbackText);
+
+      return json({
+        ok: true,
+        source: "telegram_fallback",
+        telegramSent: Boolean(tgFallback.ok),
+        debug: lastError, // সমস্যা ধরতে সাহায্য করবে; ঠিক হয়ে গেলে এই লাইন মুছে দিতে পারো
+        reply:
+          "এখন আমি AI-এর সঙ্গে কানেক্ট করতে পারছি না, তবে আপনার প্রশ্নটি অ্যাডমিনের কাছে পাঠিয়ে দেওয়া হয়েছে। [কারণ: " + lastError + "]",
+      });
+    } catch (err) {
+      console.error("Worker Error:", err.message);
+      return json({ ok: false, error: err.message }, 500);
+    }
+  },
 };
