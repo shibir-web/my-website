@@ -3,113 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>সাপ্তাহিক পরীক্ষা — Command Edition</title>
+<title>সাপ্তাহিক পরীক্ষা</title>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#03120d;--bg2:#082017;--card:#0c2b20;--card2:#11382a;
-  --line:rgba(232,201,106,.28);--line2:rgba(143,227,176,.22);
-  --gold:#f0d27a;--gold2:#b88b24;--tx:#f7f2df;--mu:#a6c4b4;
-  --ok:#8fe3b0;--bad:#ff9a8a;--warn:#ffd166;
-  --glow:0 12px 34px rgba(0,0,0,.45),0 0 0 1px rgba(232,201,106,.12);
-  color-scheme:dark
-}
+:root{--bg:#04140f;--bg2:#0a2219;--card:#0e2d22;--line:rgba(212,175,55,.3);--gold:#e8c96a;--gold2:#b8912a;--tx:#f4efdc;--mu:#a3bfb0;--ok:#8fe3b0;--bad:#ff9a8a;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{
-  background:
-    radial-gradient(900px 420px at 10% -8%,rgba(232,201,106,.14),transparent 60%),
-    radial-gradient(760px 420px at 92% 4%,rgba(34,197,94,.13),transparent 58%),
-    linear-gradient(180deg,#03110c 0%,var(--bg) 55%,#020d09 100%);
-  color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.65;min-height:100vh
-}
-#app{max-width:780px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 18px) 16px calc(env(safe-area-inset-bottom,0px) + 52px)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:16px;flex-wrap:wrap}
-.top a{color:var(--gold);text-decoration:none;font-weight:600;padding:6px 12px;border-radius:99px;border:1px solid var(--line);background:rgba(232,201,106,.06)}
-h1{
-  font-size:26px;margin:4px 0 12px;letter-spacing:.2px;
-  background:linear-gradient(90deg,#fff3c4,var(--gold),#d2a438);
-  -webkit-background-clip:text;background-clip:text;color:transparent
-}
-h2{font-size:19px;line-height:1.5;margin-bottom:12px;color:var(--tx)}
-.card{
-  position:relative;overflow:hidden;
-  background:linear-gradient(160deg,rgba(20,63,47,.88),rgba(9,35,25,.94));
-  border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:var(--glow)
-}
-.card::before{
-  content:"";position:absolute;inset:0 0 auto 0;height:2px;
-  background:linear-gradient(90deg,transparent,rgba(240,210,122,.75),transparent)
-}
+body{background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.65;min-height:100vh}
+#app{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.top a{color:var(--gold);text-decoration:none}
+h1{font-size:24px;margin:6px 0 12px;color:var(--gold)}
+h2{font-size:19px;line-height:1.5;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
 .card p{color:var(--mu);font-size:15px;margin:3px 0}
 .card b{color:var(--tx)}
-input,select,textarea{
-  width:100%;padding:12px 14px;margin:4px 0 10px;border-radius:13px;
-  border:1px solid var(--line);background:rgba(4,20,14,.85);color:var(--tx);
-  font:inherit;font-size:16px;outline:none;transition:border-color .2s,box-shadow .2s
-}
-textarea{min-height:250px;font-size:14px;font-family:'Hind Siliguri',monospace}
-input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,210,122,.16)}
+input,select,textarea{width:100%;padding:12px 14px;margin:4px 0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit;font-size:16px;outline:none}
+textarea{min-height:240px;font-size:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}
 label{font-size:13.5px;color:var(--mu)}
-button{font:inherit;cursor:pointer;transition:transform .12s,filter .18s,background .2s}
-button:active{transform:scale(.98)}
-.btn{
-  width:100%;border:0;padding:13px 18px;border-radius:99px;
-  background:linear-gradient(135deg,#f6df96,var(--gold2));
-  color:#181100;font-weight:700;font-size:16px;margin-top:6px;
-  box-shadow:0 8px 22px rgba(184,139,36,.32)
-}
-.btn:hover{filter:brightness(1.06)}
-.btn:disabled{opacity:.5;cursor:not-allowed;box-shadow:none}
-.ghost{
-  background:rgba(240,210,122,.06);border:1px solid var(--line);
-  color:var(--gold);border-radius:99px;padding:7px 15px;font-size:14px;font-weight:600
-}
-.ghost:hover{background:rgba(240,210,122,.14)}
-.gb{
-  width:100%;padding:13px;border-radius:99px;border:0;
-  background:linear-gradient(180deg,#ffffff,#ececec);color:#1d2220;
-  font-weight:700;font-size:16px;margin-bottom:12px;box-shadow:0 6px 18px rgba(0,0,0,.28)
-}
-.tabs{
-  display:flex;flex-wrap:wrap;gap:6px;background:rgba(2,14,10,.72);
-  border:1px solid rgba(240,210,122,.16);border-radius:16px;padding:5px;margin-bottom:14px
-}
-.tabs button{flex:1 1 auto;border:0;background:none;color:var(--mu);padding:10px 9px;border-radius:12px;font-weight:600;font-size:14px}
-.tabs button.on{background:linear-gradient(135deg,#f6df96,var(--gold2));color:#181100;box-shadow:0 4px 14px rgba(184,139,36,.28)}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.row button{flex:1 1 140px;border:0;border-radius:12px;padding:10px 12px;font-weight:700}
-.y{background:linear-gradient(135deg,#f6df96,var(--gold2));color:#181100}
-.n{background:rgba(255,154,138,.14);color:var(--bad);border:1px solid rgba(255,154,138,.34)!important}
-.tag{display:inline-flex;align-items:center;gap:6px;padding:2px 12px;border-radius:99px;font-size:12.5px;border:1px solid var(--line);color:var(--gold);background:rgba(240,210,122,.08)}
-.tag.ok{color:var(--ok);border-color:rgba(143,227,176,.35);background:rgba(143,227,176,.1)}
-.tag.bad{color:var(--bad);border-color:rgba(255,154,138,.38);background:rgba(255,154,138,.1)}
-.tag.live{color:var(--warn);border-color:rgba(255,209,102,.45);background:rgba(255,209,102,.12)}
-.tag.live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warn);box-shadow:0 0 10px var(--warn);animation:pulse 1.4s infinite}
-@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
-.big{font-size:44px;font-weight:700;color:var(--gold);text-align:center;margin:10px 0;text-shadow:0 0 24px rgba(240,210,122,.24)}
+button{font:inherit;cursor:pointer}
+.btn{width:100%;border:0;padding:13px;border-radius:99px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1300;font-weight:700;font-size:16px;margin-top:6px}
+.btn:disabled{opacity:.5}
+.ghost{background:none;border:1px solid var(--line);color:var(--gold);border-radius:99px;padding:7px 16px;font-size:14px}
+.gb{width:100%;padding:13px;border-radius:99px;border:0;background:#fff;color:#222;font-weight:600;font-size:16px;margin-bottom:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.05);border-radius:14px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1 1 auto;border:0;background:none;color:var(--mu);padding:10px 8px;border-radius:11px;font-weight:600;font-size:14px}
+.tabs button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1300}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1;border:0;border-radius:12px;padding:10px;font-weight:700}
+.y{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1300}
+.n{background:rgba(255,138,138,.15);color:var(--bad);border:1px solid rgba(255,138,138,.3)!important}
+.tag{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;border:1px solid var(--line);color:var(--gold)}
+.tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}
+.big{font-size:44px;font-weight:700;color:var(--gold);text-align:center;margin:10px 0}
 .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mu)}
 .bar b{font-size:30px;color:var(--gold)}
-.pg{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:18px;border:1px solid rgba(240,210,122,.16)}
-.pg i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),var(--gold));width:100%;transition:width .25s ease}
-.st{padding:14px;border-radius:15px;background:rgba(7,28,20,.9);border:1px solid var(--line2);margin-bottom:10px}
+.pg{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:18px}
+.pg i{display:block;height:100%;background:var(--gold);width:100%}
+.st{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
 .st p{margin-bottom:10px;font-size:16px}
 .tf{display:flex;gap:8px}
 .tf button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font-weight:600}
-.tf button.on{background:linear-gradient(135deg,#f6df96,var(--gold2));color:#181100;border-color:transparent;box-shadow:0 4px 14px rgba(184,139,36,.25)}
+.tf button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1300;border-color:transparent}
 .ex{user-select:none;-webkit-user-select:none}
 .err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
-#toast{
-  position:fixed;left:50%;bottom:24px;transform:translateX(-50%);
-  background:linear-gradient(135deg,#f6df96,var(--gold2));color:#181100;
-  padding:10px 22px;border-radius:99px;font-weight:700;display:none;z-index:99;
-  box-shadow:0 10px 28px rgba(0,0,0,.45)
-}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#1a1300;padding:10px 20px;border-radius:99px;font-weight:600;display:none;z-index:99}
 a.tel{color:var(--gold)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{background:linear-gradient(160deg,rgba(18,58,43,.9),rgba(8,31,22,.95));border:1px solid var(--line);border-radius:18px;padding:14px 6px;text-align:center}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center}
 .stat b{display:block;font-size:26px;color:var(--gold)}.stat span{font-size:12.5px;color:var(--mu)}
 small.h{display:block;color:var(--mu);font-size:12.5px;margin:-6px 0 10px}
-.logbox{background:rgba(2,13,9,.72);border:1px solid rgba(240,210,122,.18);border-radius:12px;padding:10px;margin-top:8px;max-height:170px;overflow:auto;font-size:12.5px;color:var(--mu)}
 #kprev{display:none;width:100%;border-radius:12px;border:1px solid var(--line);margin:4px 0 10px}
 .idp{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:10px 0;cursor:zoom-in;background:#000}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.96);display:none;overflow:auto}
@@ -117,19 +60,6 @@ small.h{display:block;color:var(--mu);font-size:12.5px;margin:-6px 0 10px}
 #lb img{display:block;margin:64px auto 24px;max-width:100%;cursor:zoom-in}
 #lb.z img{max-width:none;width:220%;margin:64px 0 24px;cursor:zoom-out}
 #lbx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:51;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold);font-size:26px;line-height:1}
-.hud-box{position:relative;margin:12px 0 4px;padding:16px 14px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(8,36,27,.92),rgba(3,18,13,.96));border:1px solid rgba(232,201,106,.38);box-shadow:inset 0 0 28px rgba(143,227,176,.08),0 12px 30px rgba(0,0,0,.45);overflow:hidden}
-.hud-box::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(232,201,106,.05) 0px,rgba(232,201,106,.05) 1px,transparent 1px,transparent 5px);pointer-events:none}
-.hud-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;color:var(--mu);margin-bottom:6px}
-.hud-snd{background:rgba(240,210,122,.1);border:1px solid var(--line);color:var(--gold);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
-.big.hud-num{margin:4px 0 10px;font-size:40px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.1em;color:var(--gold);text-shadow:0 0 22px rgba(240,210,122,.45)}
-.hud-box.warn{border-color:rgba(255,209,102,.65)}
-.hud-box.warn .big.hud-num{color:var(--warn);text-shadow:0 0 24px rgba(255,209,102,.6)}
-.hud-box.crit{border-color:rgba(255,154,138,.85);animation:hudPulse .65s ease-in-out infinite alternate}
-.hud-box.crit .big.hud-num{color:var(--bad);text-shadow:0 0 28px rgba(255,154,138,.85)}
-@keyframes hudPulse{from{box-shadow:0 0 0 rgba(255,154,138,0)}to{box-shadow:0 0 26px rgba(255,154,138,.35)}}
-.hud-rail{height:5px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
-.hud-rail i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--gold));transition:width .25s linear}
-.hud-box.crit .hud-rail i{background:linear-gradient(90deg,var(--warn),var(--bad))}
 </style>
 </head>
 <body>
@@ -139,7 +69,7 @@ small.h{display:block;color:var(--mu);font-size:12.5px;margin:-6px 0 10px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,getDocFromServer,getDocs,setDoc,updateDoc,collection,query,orderBy,limit,where,serverTimestamp,Timestamp,arrayUnion,writeBatch,deleteDoc,onSnapshot} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,getDocFromServer,getDocs,setDoc,updateDoc,collection,query,orderBy,limit,where,serverTimestamp,Timestamp,increment,arrayUnion,writeBatch,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ====== Firebase config (index.html এর সাথে একই) ====== */
 const firebaseConfig = {
@@ -151,148 +81,39 @@ const firebaseConfig = {
   appId:"1:755555154486:web:df02dec5573a7a9f203697"
 };
 const ADMIN_EMAIL="tanvirahmedsifat8@gmail.com";
+/* index.html এর ডিপার্টমেন্ট তালিকার সাথে মিল রাখা */
 const DEPTS=["Medical Technology (Laboratory)","Medical Technology (Radiology & Imaging)","Medical Technology (Radiotherapy)","Physiotherapy","Dental Technology","Pharmacy"];
 /* ================================================================ */
 
 const fb=initializeApp(firebaseConfig), auth=getAuth(fb), db=getFirestore(fb);
-const S={user:null,isAdmin:false,role:'',off:0,exam:null,mode:'',tk:null,unsubLive:null,prof:null,me:null,previewUrl:''};
-const AD={tab:'dash',exams:[],id:null,kf:'pending',kl:[],liveFilter:'all',liveRows:[]};
+const S={user:null,isAdmin:false,role:'',off:0,exam:null,mode:'',tk:null,prof:null,me:null};
+const AD={tab:'dash',exams:[],id:null,kf:'pending',kl:[]};
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>Date.now()+S.off;
 const fmt=ms=>new Date(ms).toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'});
 const loc=ms=>new Date(ms-new Date(ms).getTimezoneOffset()*6e4).toISOString().slice(0,16);
-
-let toastTimer=null;
-const toast=m=>{
-  const t=$('#toast');
-  clearTimeout(toastTimer);
-  t.textContent=m;t.style.display='block';
-  toastTimer=setTimeout(()=>{t.style.display='none'},2600);
-};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',2600)};
 const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
 const normPhone=s=>String(s||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s-]/g,'');
 const hash=s=>{let h=1779033703^s.length;for(let i=0;i<s.length;i++){h=Math.imul(h^s.charCodeAt(i),3432918353);h=h<<13|h>>>19}return h>>>0};
 const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const shuf=(arr,r)=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
 const norm=d=>({...d.data(),id:d.id,s:d.data().startAt.toMillis(),en:d.data().endAt.toMillis()});
-const val=id=>($('#'+id)?.value||'').trim();
-
-let hudAudio=null,hudMuted=false,hudLastSec=-1;
-function hudUnlock(){
-  try{
-    const AC=window.AudioContext||window.webkitAudioContext;
-    if(!AC)return;
-    if(!hudAudio)hudAudio=new AC();
-    if(hudAudio.state==='suspended')hudAudio.resume();
-  }catch(_){}
-}
-document.addEventListener('pointerdown',hudUnlock,{passive:true});
-
-function tone(freq,dur,vol,delay=0,type='sine'){
-  if(hudMuted||!hudAudio||hudAudio.state!=='running')return;
-  const t=hudAudio.currentTime+delay,o=hudAudio.createOscillator(),g=hudAudio.createGain();
-  o.type=type;o.frequency.setValueAtTime(freq,t);
-  g.gain.setValueAtTime(0.0001,t);
-  g.gain.exponentialRampToValueAtTime(vol,t+0.012);
-  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
-  o.connect(g);g.connect(hudAudio.destination);
-  o.start(t);o.stop(t+dur+0.02);
-}
-
-function hudBeep(secLeft){
-  if(secLeft<=0||secLeft===hudLastSec)return;
-  hudLastSec=secLeft;
-  if(secLeft<=10){
-    tone(1180,0.09,0.09,0,'square');
-    tone(1480,0.09,0.09,0.12,'square');
-  }else if(secLeft<=30){
-    tone(860,0.08,0.05,0,'triangle');
-  }
-}
-
-function paintHud(boxId,numId,barId,leftMs,totalMs){
-  const box=$(boxId),num=$(numId),bar=$(barId);
-  if(!box||!num)return;
-  const sec=Math.max(0,Math.ceil(leftMs/1000));
-  const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
-  const raw=h>0
-    ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`
-    : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  num.textContent=bn(raw);
-  box.classList.toggle('warn',sec>10&&sec<=30);
-  box.classList.toggle('crit',sec>0&&sec<=10);
-  if(bar&&totalMs>0)bar.style.width=Math.max(0,Math.min(100,(leftMs/totalMs)*100))+'%';
-  hudBeep(sec);
-}
-
-function stopTimers(){
-  clearInterval(S.tk);S.tk=null;
-  hudLastSec=-1;
-  if(S.unsubLive){S.unsubLive();S.unsubLive=null}
-}
-
-function downloadBlob(blob,filename){
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;a.download=filename;a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1200);
-}
-
-function getDeviceFingerprint(){
-  const raw=[
-    navigator.platform||'',navigator.language||'',
-    screen.width+'x'+screen.height,screen.colorDepth||'',
-    Intl.DateTimeFormat().resolvedOptions().timeZone||''
-  ].join('|');
-  return hash(raw).toString(16);
-}
-
-/* ---------- Offline Outbox ---------- */
-function createOutbox(key){
-  const read=()=>{try{return JSON.parse(localStorage.getItem(key)||'[]')}catch(_){return []}};
-  const write=q=>{try{localStorage.setItem(key,JSON.stringify(q.slice(-250)))}catch(_){}};
-  let busy=false;
-  const push=op=>{const q=read();q.push({...op,ts:now()});write(q)};
-  const flush=async()=>{
-    if(busy||!navigator.onLine)return;
-    busy=true;
-    try{
-      const q=read(),keep=[];
-      for(const it of q){
-        try{
-          const ref=doc(db,it.col,it.id);
-          if(it.mode==='set')await setDoc(ref,it.data,{merge:true});
-          else await updateDoc(ref,it.data);
-        }catch(e){
-          if(String(e?.code||'').includes('permission-denied'))continue;
-          keep.push(it);
-        }
-      }
-      write(keep);
-    }finally{busy=false}
-  };
-  window.addEventListener('online',flush);
-  return {push,flush};
-}
-
 const act={};
 app.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b&&act[b.dataset.a])act[b.dataset.a](b)});
 app.addEventListener('change',ev=>{if(ev.target.id==='k_photo')previewPhoto(ev.target)});
-app.addEventListener('input',ev=>{
-  if(ev.target.id==='kq')renderKyc();
-  if(ev.target.id==='x_q'||ev.target.id==='x_p')renderQValidator();
-});
+app.addEventListener('input',ev=>{if(ev.target.id==='kq')renderKyc()});
+const val=id=>($('#'+id)?.value||'').trim();
 
 /* ---------- ছবি জুম (লাইটবক্স) ---------- */
 $('#lbx').onclick=()=>{$('#lb').className=''};
 $('#lbi').onclick=()=>$('#lb').classList.toggle('z');
 act.zoom=b=>{$('#lbi').src=b.src;$('#lb').className='on'};
-act.mute=b=>{hudUnlock();hudMuted=!hudMuted;b.textContent=hudMuted?'MUTED':'SOUND'};
 
 /* ---------- লগইন ---------- */
 function loginView(){
-  stopTimers();
+  clearInterval(S.tk);
   app.innerHTML=`<h1>সাপ্তাহিক পরীক্ষা</h1><div class="card"><p style="margin-bottom:10px">মূল সাইটে যে ইমেইল/Google দিয়ে সাইন আপ করেছেন, সেটা দিয়েই লগইন করুন।</p><button class="gb" data-a="google">Google দিয়ে লগইন</button>
   <label>ইমেইল</label><input id="em" type="email" autocomplete="email"><label>পাসওয়ার্ড</label><input id="pw" type="password" autocomplete="current-password">
   <button class="btn" data-a="emlogin">ইমেইলে লগইন</button><button class="ghost" style="margin-top:10px;width:100%" data-a="emreg">নতুন অ্যাকাউন্ট খুলুন</button><div class="err" id="er"></div></div>`;
@@ -302,24 +123,20 @@ act.google=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
 act.emlogin=()=>signInWithEmailAndPassword(auth,val('em'),val('pw')).catch(fail);
 act.emreg=()=>createUserWithEmailAndPassword(auth,val('em'),val('pw')).catch(fail);
 act.logout=()=>signOut(auth);
-
 function gateView(msg){
-  stopTimers();
   app.innerHTML=`<div class="top"><a href="index.html">← হোম</a><button class="ghost" data-a="logout">লগআউট</button></div><h1>সাপ্তাহিক পরীক্ষা</h1><div class="card"><p>${msg}</p><p style="margin-top:10px"><a class="tel" href="index.html">মূল সাইটে যান</a></p></div>`;
 }
-
 onAuthStateChanged(auth,async u=>{
   S.user=u;if(!u)return loginView();
   try{
-    const t0=performance.now();
-    await setDoc(doc(db,'ping',u.uid),{t:serverTimestamp()},{merge:true});
+    await setDoc(doc(db,'ping',u.uid),{t:serverTimestamp()});
     const p=await getDocFromServer(doc(db,'ping',u.uid));
-    const rtt=performance.now()-t0;
-    S.off=(p.data().t.toMillis()+rtt/2)-Date.now();
+    S.off=p.data().t.toMillis()-Date.now();
     const own=(u.email||'').toLowerCase()===ADMIN_EMAIL.toLowerCase();
     const ad=await getDoc(doc(db,'admins',u.uid));
     S.isAdmin=own||ad.exists();
     S.role=own?'owner':(ad.exists()?(ad.data().role||'helper'):'');
+    /* সাধারণ ব্যবহারকারী: মূল সাইটে প্রোফাইল থাকতে হবে, ব্লক হলে ঢোকা বন্ধ */
     S.prof=null;
     if(!own){const pd=await getDoc(doc(db,'profiles',u.uid));S.prof=pd.exists()?pd.data():null}
     if(!S.isAdmin){
@@ -330,13 +147,12 @@ onAuthStateChanged(auth,async u=>{
     await ((S.isAdmin&&S.mode!=='student')?adminView():home());
   }catch(e){app.innerHTML=`<div class="card"><p>লোড করা যায়নি: ${esc(e.message)}</p></div>`}
 });
-
 async function loadExam(){
   const q=await getDocs(query(collection(db,'exams'),orderBy('startAt','desc'),limit(1)));
   S.exam=q.empty?null:norm(q.docs[0]);
 }
 
-/* ---------- KYC ---------- */
+/* ---------- KYC (একবারই, অনুমোদন পেলে আর লাগবে না) ---------- */
 function kycForm(K){
   const p=S.prof||{},u=S.user,v=K||{};
   return `<div class="card"><h2>KYC যাচাই</h2><p style="margin-bottom:10px">পরীক্ষায় অংশ নিতে একবার পরিচয় যাচাই করতে হবে। অনুমোদন পেলে পরের পরীক্ষাগুলোতে আর দিতে হবে না।</p>
@@ -348,9 +164,7 @@ function kycForm(K){
 }
 function previewPhoto(inp){
   const f=inp.files[0],im=$('#kprev');if(!f||!im)return;
-  if(S.previewUrl)URL.revokeObjectURL(S.previewUrl);
-  S.previewUrl=URL.createObjectURL(f);
-  im.src=S.previewUrl;im.style.display='block';
+  im.src=URL.createObjectURL(f);im.style.display='block';
 }
 const kycImg=file=>new Promise((res,rej)=>{
   const r=new FileReader();
@@ -387,18 +201,17 @@ act.kycsub=async b=>{
     w.set(doc(db,'kyc',u.uid),{uid:u.uid,name:name.slice(0,90),department:dept,phone,email:u.email||'',hasPhoto:true,status:'pending',createdAt:serverTimestamp()});
     w.set(doc(db,'kycphoto',u.uid),{photo});
     await w.commit();toast('KYC জমা হয়েছে');home();
-  }catch(e){er.textContent=e.message}
-  finally{b.disabled=false}
+  }catch(e){b.disabled=false;er.textContent=e.message}
 };
 
 /* ---------- শিক্ষার্থী হোম ---------- */
 async function home(){
-  stopTimers();
+  clearInterval(S.tk);
   const u=S.user,e=S.exam;
-  let h=`<div class="top"><a href="index.html">← হোম</a><span>${S.isAdmin?'<button class="ghost" data-a="toadm">কন্ট্রোল রুম</button> ':''}<button class="ghost" data-a="logout">লগআউট</button></span></div><h1>সাপ্তাহিক পরীক্ষা</h1>`;
+  let h=`<div class="top"><a href="index.html">← হোম</a><span>${S.isAdmin?'<button class="ghost" data-a="toadm">অ্যাডমিন</button> ':''}<button class="ghost" data-a="logout">লগআউট</button></span></div><h1>সাপ্তাহিক পরীক্ষা</h1>`;
   const [kd,sd]=await Promise.all([getDoc(doc(db,'kyc',u.uid)),getDoc(doc(db,'students',u.uid)).catch(()=>null)]);
   const K=kd.exists()?kd.data():null;
-  const old=(sd&&sd.exists()&&sd.data().status==='approved')?sd.data():null;
+  const old=(sd&&sd.exists()&&sd.data().status==='approved')?sd.data():null; /* পুরনো সিস্টেমে অনুমোদিতরা */
   const kycOk=(K&&K.status==='approved')||!!old;
   if(!kycOk){
     if(K&&K.status==='pending'){
@@ -413,8 +226,7 @@ async function home(){
   if(!e){app.innerHTML=h+`<div class="card"><p>এখনো কোনো পরীক্ষা ঘোষণা হয়নি।</p></div>`;return}
   const aid=e.id+'_'+u.uid;
   const [ap,at]=await Promise.all([getDoc(doc(db,'apps',aid)),getDoc(doc(db,'attempts',aid))]);
-  h+=`<div class="card"><h2>${esc(e.title)}</h2><p>শুরু: <b>${fmt(e.s)}</b></p><p>শেষ: <b>${fmt(e.en)}</b></p><p>প্রশ্ন: <b>${bn(e.qCount||0)}টি</b> · প্রতি প্রশ্ন সর্বোচ্চ <b>${bn(e.secPerQ)} সেকেন্ড</b> · প্রতিটি স্টেটমেন্ট <b>০.২</b></p></div>`;
-  let startCd=false;
+  h+=`<div class="card"><h2>${esc(e.title)}</h2><p>শুরু: <b>${fmt(e.s)}</b></p><p>শেষ: <b>${fmt(e.en)}</b></p><p>প্রশ্ন: <b>${bn(e.qCount||0)}টি</b> · প্রতি প্রশ্ন সর্বোচ্চ <b>${bn(e.secPerQ)} সেকেন্ড</b></p></div>`;
   if(!ap.exists()){
     h+= now()<e.en ? `<div class="card"><h2>পরীক্ষার আবেদন</h2><span class="tag ok">KYC সম্পন্ন</span>
     <p style="margin-top:8px">নাম: <b>${esc(S.me.name)}</b></p><p>ডিপার্টমেন্ট: <b>${esc(S.me.dept||'—')}</b></p><p>মোবাইল: <b>${esc(S.me.phone)}</b></p>
@@ -433,27 +245,14 @@ async function home(){
               : `<div class="card"><p>ফলাফল পাওয়া যায়নি।</p></div>`;
         }else h+=`<div class="card"><span class="tag ok">${A?'পরীক্ষা জমা হয়েছে':'সময় শেষ'}</span><p style="margin-top:8px">ফলাফল প্রকাশের অপেক্ষা করুন।</p></div>`;
       }else if(now()<e.s){
-        startCd=true;
-        h+=`<div class="card"><span class="tag ok">অনুমোদিত</span><p style="margin-top:8px">পরীক্ষা শুরু হতে বাকি</p>
-          <div class="hud-box" id="h_cd">
-            <div class="hud-top"><span>SYNC COUNTDOWN</span><button class="hud-snd" type="button" data-a="mute">${hudMuted?'MUTED':'SOUND'}</button></div>
-            <div class="big hud-num" id="cd">--:--</div>
-            <div class="hud-rail"><i id="cd_b"></i></div>
-          </div>
-        </div>`;
+        h+=`<div class="card"><span class="tag ok">অনুমোদিত</span><p style="margin-top:8px">পরীক্ষা শুরু হতে বাকি</p><div class="big" id="cd"></div></div>`;
+        S.tk=setInterval(()=>{const l=e.s-now();if(l<=0){clearInterval(S.tk);home()}else{const c=$('#cd');if(c)c.textContent=bn(Math.floor(l/36e5))+':'+bn(String(Math.floor(l/6e4)%60).padStart(2,'0'))+':'+bn(String(Math.floor(l/1e3)%60).padStart(2,'0'))}},500);
       }else{
-        h+=`<div class="card"><span class="tag ok live">পরীক্ষা চলছে</span><p style="margin:8px 0">শেষ হবে ${fmt(e.en)}। একবার পরের প্রশ্নে গেলে আগের প্রশ্নে ফেরা যাবে না। ট্যাব বদল, ফুলস্ক্রিন ছাড়া ও অস্বাভাবিক দ্রুত উত্তর লাইভ মনিটরে রেকর্ড হয়।</p><button class="btn" data-a="start">${A?'চালিয়ে যান':'পরীক্ষা শুরু করুন'}</button></div>`;
+        h+=`<div class="card"><span class="tag ok">পরীক্ষা চলছে</span><p style="margin:8px 0">শেষ হবে ${fmt(e.en)}। একবার পরের প্রশ্নে গেলে আগের প্রশ্নে ফেরা যাবে না। অন্য ট্যাব বা অ্যাপে গেলে তা রেকর্ড হবে।</p><button class="btn" data-a="start">${A?'চালিয়ে যান':'পরীক্ষা শুরু করুন'}</button></div>`;
       }
     }
   }
-  app.innerHTML=h;
-  if(startCd){
-    const total=Math.max(1,e.s-(e.createdAt?.toMillis?.()||now()));
-    const tick=()=>{const l=e.s-now();if(l<=0){clearInterval(S.tk);home()}else paintHud('#h_cd','#cd','#cd_b',l,total)};
-    tick();
-    S.tk=setInterval(tick,500);
-  }
-  profile();
+  app.innerHTML=h;profile();
 }
 async function profile(){
   const e=S.exam,div=document.createElement('div');app.appendChild(div);let h='';
@@ -461,7 +260,7 @@ async function profile(){
     const q=await getDocs(query(collection(db,'results'),where('uid','==',S.user.uid),where('published','==',true)));
     const L=q.docs.map(d=>d.data()).sort((a,b)=>a.at-b.at);
     if(L.length)h+=`<div class="card"><h2>আমার ফলাফলের ইতিহাস</h2><p>গড় নম্বর: <b>${bn((L.reduce((s,x)=>s+x.score,0)/L.length).toFixed(2))}</b> · পরীক্ষা: <b>${bn(L.length)}টি</b></p><div style="display:flex;align-items:flex-end;justify-content:center;gap:8px;height:100px;margin-top:10px">`+
-      L.slice(-10).map(x=>`<div style="flex:1;max-width:56px;text-align:center"><div style="background:linear-gradient(180deg,var(--gold),var(--gold2));height:${Math.max(3,Math.round(x.score/(x.max||30)*70))}px;border-radius:6px 6px 0 0"></div><small style="font-size:11px;color:var(--mu)">${bn(x.score)}</small></div>`).join('')+`</div></div>`;
+      L.slice(-10).map(x=>`<div style="flex:1;max-width:56px;text-align:center"><div style="background:var(--gold);height:${Math.max(3,Math.round(x.score/(x.max||30)*70))}px;border-radius:6px 6px 0 0"></div><small style="font-size:11px;color:var(--mu)">${bn(x.score)}</small></div>`).join('')+`</div></div>`;
   }catch(_){}
   if(e&&e.resultsPublished&&e.board)try{
     const q=await getDocs(query(collection(db,'results'),where('examId','==',e.id),where('published','==',true),where('board','==',true)));
@@ -486,113 +285,51 @@ act.apply=async b=>{
   const d={name:S.me.name,phone:S.me.phone,inst:S.me.dept||'',batch:S.prof?.session||''};
   b.disabled=true;
   try{await setDoc(doc(db,'apps',S.exam.id+'_'+S.user.uid),{...d,uid:S.user.uid,email:S.user.email||'',examId:S.exam.id,status:'pending',createdAt:serverTimestamp()});toast('আবেদন জমা হয়েছে');home()}
-  catch(e){$('#er').textContent=e.message}
-  finally{b.disabled=false}
+  catch(e){b.disabled=false;$('#er').textContent=e.message}
 };
 
-/* ---------- পরীক্ষা + True/False Matrix + Telemetry ---------- */
+/* ---------- পরীক্ষা ---------- */
 act.start=()=>{
-  app.innerHTML=`<h1>পরীক্ষার নিয়ম</h1><div class="card"><p>১. প্রতিটি প্রশ্নের ৫টি স্টেটমেন্টের জন্য আলাদা সত্য/মিথ্যা নির্বাচন করতে হবে।</p><p>২. প্রতি প্রশ্নের সময় শেষ হলে নিজে পরের প্রশ্নে চলে যাবে; আগের প্রশ্নে ফেরা যাবে না।</p><p>৩. পরীক্ষা ফুলস্ক্রিনে চলবে। ট্যাব বদল, ফুলস্ক্রিন ছাড়া ও অস্বাভাবিক দ্রুত উত্তর রিস্ক স্কোরে যুক্ত হবে।</p><p>৪. সন্দেহ হলে অ্যাডমিন ফলাফল বাতিল করতে পারবেন।</p><p>৫. শেষ সময়ের পর কোনো উত্তর নেওয়া হবে না।</p>
+  app.innerHTML=`<h1>পরীক্ষার নিয়ম</h1><div class="card"><p>১. প্রতি প্রশ্নের সময় শেষ হলে নিজে পরের প্রশ্নে চলে যাবে।</p><p>২. পরের প্রশ্নে গেলে আগের প্রশ্নে ফেরা যাবে না।</p><p>৩. পরীক্ষা ফুলস্ক্রিনে চলবে। ফুলস্ক্রিন থেকে বের হলে বা অন্য ট্যাব/অ্যাপে গেলে রেকর্ড হবে।</p><p>৪. সন্দেহ হলে অ্যাডমিন ফলাফল বাতিল করতে পারবেন।</p><p>৫. শেষ সময়ের পর কোনো উত্তর নেওয়া হবে না।</p>
   <label style="display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--tx)"><input type="checkbox" id="ag" style="width:auto;margin:0"> আমি সব নিয়ম মেনে চলব</label><button class="btn" data-a="go">শুরু করুন</button></div>`;
 };
 act.go=async()=>{
   if(!$('#ag')?.checked)return toast('নিয়মে সম্মতি দিন');
   try{await document.documentElement.requestFullscreen()}catch(_){}
   const e=S.exam,id=e.id+'_'+S.user.uid,ref=doc(db,'attempts',id);
-  const outbox=createOutbox('medix_outbox_'+id);
-  const devHash=getDeviceFingerprint();
-
   let a=await getDoc(ref);
   if(!a.exists()){
-    await setDoc(ref,{uid:S.user.uid,examId:e.id,name:S.me?.name||S.prof?.name||S.user.displayName||'',deviceHash:devHash,startedAt:serverTimestamp(),qStart:serverTimestamp(),idx:0,ans:{},flags:0,riskScore:0,telemetry:[],qAudit:{},done:false,failed:false});
+    await setDoc(ref,{uid:S.user.uid,examId:e.id,name:S.me?.name||S.prof?.name||S.user.displayName||'',startedAt:serverTimestamp(),qStart:serverTimestamp(),idx:0,ans:{},flags:0,done:false,failed:false});
     a=await getDocFromServer(ref);
   }
   const A=a.data();if(A.done||A.failed)return home();
   const qs=(await getDoc(doc(db,'exams',e.id,'qs','main'))).data().items,n=qs.length;
   const r=rng(hash(id)),order=shuf([...qs.keys()],r),sord=qs.map(()=>shuf([0,1,2,3,4],r));
-
-  let idx=A.idx,qMs=A.qStart?.toMillis?.()||now(),cur=[],lastFlagAt=0,hiddenAt=0,over=false;
-  let flags=A.flags||0,riskScore=A.riskScore||0;
-  let telemetry=Array.isArray(A.telemetry)?A.telemetry.slice(-30):[];
-  let qEnteredPerf=performance.now(),qChanges=0;
-  const qAudit=Object.assign({},A.qAudit||{});
+  let idx=A.idx,qMs=A.qStart.toMillis(),cur=[],last=0,over=false;
   const per=e.secPerQ*1000;
-
-  const pushEvent=(type,weight,detail)=>{
-    if(over)return;
-    const t=Date.now();
-    if(t-lastFlagAt<1200&&type==='blur')return;
-    lastFlagAt=t;
-    flags+=1;riskScore+=weight;
-    const line='প্রশ্ন'+(idx+1)+'·'+type+'@'+new Date(now()).toISOString().slice(11,19);
-    telemetry=[...telemetry.slice(-39),{q:idx+1,type,weight,detail,at:new Date(now()).toISOString()}];
-    outbox.push({col:'attempts',id,mode:'update',data:{flags,riskScore,log:arrayUnion(line),telemetry,lastActiveAt:serverTimestamp()}});
-    outbox.flush();
-  };
-
-  const vis=()=>{
-    if(document.hidden){hiddenAt=performance.now();pushEvent('hidden',2,'tab_hidden')}
-    else if(hiddenAt){const away=Math.round((performance.now()-hiddenAt)/1000);hiddenAt=0;if(away>=3)pushEvent('away_'+away+'s',Math.min(5,Math.ceil(away/5)),'away')}
-    if(document.fullscreenEnabled&&!document.fullscreenElement)pushEvent('no_fs',2,'fullscreen_exit');
-  };
-  const blurEvt=()=>pushEvent('blur',1,'window_blur');
+  const flag=()=>{if(over||Date.now()-last<1500)return;last=Date.now();
+    updateDoc(ref,{flags:increment(1),log:arrayUnion('প্রশ্ন'+(idx+1)+' @'+new Date(now()).toISOString().slice(11,19))}).catch(()=>{})};
+  const vis=()=>{if(document.hidden||(document.fullscreenEnabled&&!document.fullscreenElement))flag()};
   const stop=ev=>ev.preventDefault();
-
-  document.addEventListener('visibilitychange',vis);
-  document.addEventListener('fullscreenchange',vis);
-  window.addEventListener('blur',blurEvt);
+  document.addEventListener('visibilitychange',vis);document.addEventListener('fullscreenchange',vis);window.addEventListener('blur',flag);
   ['contextmenu','copy','cut','paste'].forEach(t=>document.addEventListener(t,stop));
-
-  const cleanup=()=>{
-    over=true;
-    try{document.fullscreenElement&&document.exitFullscreen()}catch(_){}
-    document.removeEventListener('fullscreenchange',vis);
-    document.removeEventListener('visibilitychange',vis);
-    window.removeEventListener('blur',blurEvt);
-    ['contextmenu','copy','cut','paste'].forEach(t=>document.removeEventListener(t,stop));
-    clearInterval(S.tk);
-  };
-
-  const recordQExit=qIdx=>{
-    const spent=Math.max(0,Math.round(performance.now()-qEnteredPerf));
-    const prev=qAudit[qIdx]||{spentMs:0,changes:0};
-    qAudit[qIdx]={spentMs:prev.spentMs+spent,changes:prev.changes+qChanges};
-    const fast=spent<2500&&cur.some(x=>x!=='-');
-    if(fast){riskScore+=1;telemetry=[...telemetry.slice(-39),{q:idx+1,type:'fast_answer',weight:1,detail:spent+'ms',at:new Date(now()).toISOString()}]}
-    outbox.push({col:'attempts',id,mode:'update',data:{[`qAudit.${qIdx}`]:qAudit[qIdx],riskScore,telemetry,lastActiveAt:serverTimestamp()}});
-  };
-
-  const finish=async()=>{
-    cleanup();
-    outbox.push({col:'attempts',id,mode:'update',data:{done:true,doneAt:serverTimestamp(),riskScore,lastActiveAt:serverTimestamp()}});
-    await outbox.flush();
-    home();
-  };
-
+  const cleanup=()=>{over=true;try{document.fullscreenElement&&document.exitFullscreen()}catch(_){}document.removeEventListener('fullscreenchange',vis);clearInterval(S.tk);document.removeEventListener('visibilitychange',vis);window.removeEventListener('blur',flag);['contextmenu','copy','cut','paste'].forEach(t=>document.removeEventListener(t,stop))};
+  const finish=async()=>{cleanup();try{await updateDoc(ref,{done:true,doneAt:serverTimestamp()})}catch(_){}home()};
   const next=async()=>{
-    clearInterval(S.tk);
-    recordQExit(order[idx]);
-    idx+=1;
+    clearInterval(S.tk);idx++;
     if(idx>=n)return finish();
-    qEnteredPerf=performance.now();qChanges=0;qMs=now();
-    outbox.push({col:'attempts',id,mode:'update',data:{idx,qStart:serverTimestamp(),lastActiveAt:serverTimestamp()}});
-    await outbox.flush();
-    show();
+    updateDoc(ref,{idx,qStart:serverTimestamp()}).catch(()=>{});qMs=now();show();
   };
-
   function show(){
     const q=order[idx],it=qs[q],so=sord[q];
-    cur=(A.ans?.[q]&&idx===A.idx?A.ans[q]:'-----').split('');
-    qEnteredPerf=performance.now();qChanges=0;
+    cur=(A.ans[q]&&idx===A.idx?A.ans[q]:'-----').split('');
     app.innerHTML=`<div class="ex"><div class="bar"><span>প্রশ্ন ${bn(idx+1)} / ${bn(n)}</span><b id="tm"></b></div><div class="pg"><i id="pb"></i></div><h2>${esc(it.t)}</h2>`+
       so.map(si=>`<div class="st"><p>${esc(it.s[si])}</p><div class="tf" data-i="${si}"><button data-v="T" class="${cur[si]==='T'?'on':''}">সত্য</button><button data-v="F" class="${cur[si]==='F'?'on':''}">মিথ্যা</button></div></div>`).join('')+
       `<button class="btn" id="nx">${idx===n-1?'জমা দিন':'পরের প্রশ্ন'}</button></div>`;
     app.querySelectorAll('.tf button').forEach(bt=>bt.onclick=()=>{
-      const i=+bt.parentNode.dataset.i,v=bt.dataset.v;
-      cur[i]=cur[i]===v?'-':v;qChanges+=1;
+      const i=+bt.parentNode.dataset.i,v=bt.dataset.v;cur[i]=cur[i]===v?'-':v;
       bt.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.v===cur[i]));
-      outbox.push({col:'attempts',id,mode:'update',data:{['ans.'+q]:cur.join(''),lastActiveAt:serverTimestamp()}});
-      outbox.flush();
+      updateDoc(ref,{['ans.'+q]:cur.join('')}).catch(()=>{});
     });
     $('#nx').onclick=next;
     clearInterval(S.tk);
@@ -607,78 +344,37 @@ act.go=async()=>{
   show();
 };
 
-/* ---------- অ্যাডমিন / কন্ট্রোল রুম ---------- */
+/* ---------- অ্যাডমিন ---------- */
 async function adminView(){
-  stopTimers();
+  clearInterval(S.tk);
   const q=await getDocs(query(collection(db,'exams'),orderBy('startAt','desc'),limit(30)));
   AD.exams=q.docs.map(norm);
-  if(S.role==='owner')for(const e of AD.exams)if(e.en<now()-6048e5){
+  /* ৭ দিন পুরনো আবেদন/উত্তর মোছা: শুধু যদি ফলাফল আগে গণনা করা থাকে */
+  if(S.role==='owner')for(const e of AD.exams)if(!e.cleaned&&e.en<now()-6048e5){
     const rs=await getDocs(query(collection(db,'results'),where('examId','==',e.id),limit(1)));
-    if(rs.empty)toast('⚠ "'+e.title+'" এর ফলাফল গণনা হয়নি');
+    if(rs.empty){toast('⚠ "'+e.title+'" এর ফলাফল গণনা হয়নি, তাই পুরনো উত্তর মোছা হয়নি');continue}
+    await wipe('apps',e.id);await wipe('attempts',e.id);await updateDoc(doc(db,'exams',e.id),{cleaned:true});toast('৭ দিন পার: পুরনো আবেদন ও উত্তর মুছে ফেলা হয়েছে');
   }
   if(!AD.id||!AD.exams.find(x=>x.id===AD.id))AD.id=AD.exams[0]?.id||null;
   renderAdmin();
 }
 const ex=()=>AD.exams.find(x=>x.id===AD.id);
-
 async function renderAdmin(){
   let kp=0;
   if(S.role==='owner'){try{kp=(await getDocs(query(collection(db,'kyc'),where('status','==','pending'),limit(99)))).size}catch(_){}}
-  const T=[['dash','ড্যাশবোর্ড'],['live','লাইভ মনিটর'],['kyc','KYC'+(kp?' ('+bn(kp)+')':'')],['apps','আবেদন'],['exam','পরীক্ষা'],['res','ফলাফল'],['adm','অ্যাডমিন']];
+  const T=[['dash','ড্যাশবোর্ড'],['kyc','KYC'+(kp?' ('+bn(kp)+')':'')],['apps','আবেদন'],['exam','পরীক্ষা'],['res','ফলাফল'],['adm','অ্যাডমিন']];
   let h=`<div class="top"><a href="index.html">← সাইট</a><span><button class="ghost" data-a="tostu">শিক্ষার্থী ভিউ</button> <button class="ghost" data-a="logout">লগআউট</button></span></div><h1>নিয়ন্ত্রণ কক্ষ</h1><p style="color:var(--mu);margin:-6px 0 12px">স্বাগতম, ${esc(S.user.displayName||S.user.email||'')}</p>
   <label>পরীক্ষা বাছুন</label><select id="sel"><option value="">+ নতুন পরীক্ষা</option>${AD.exams.map(x=>`<option value="${x.id}" ${x.id===AD.id?'selected':''}>${esc(x.title)} (${fmt(x.s)})</option>`).join('')}</select>
-  <div class="tabs">${T.filter(t=>S.role==='owner'||['dash','live','apps'].includes(t[0])).map(([k,t])=>`<button data-a="tab" data-k="${k}" class="${AD.tab===k?'on':''}">${t}</button>`).join('')}</div><div id="tabc"><div class="card"><p>লোড হচ্ছে…</p></div></div>`;
+  <div class="tabs">${T.filter(t=>S.role==='owner'||['dash','apps'].includes(t[0])).map(([k,t])=>`<button data-a="tab" data-k="${k}" class="${AD.tab===k?'on':''}">${t}</button>`).join('')}</div><div id="tabc"><div class="card"><p>লোড হচ্ছে…</p></div></div>`;
   app.innerHTML=h;
   $('#sel').onchange=e=>{AD.id=e.target.value||null;renderAdmin()};
-  if(S.role!=='owner'&&!['dash','live','apps'].includes(AD.tab))AD.tab='dash';
-  if(S.unsubLive){S.unsubLive();S.unsubLive=null}
-  try{await ({adm:tabAdm,dash:tabDash,live:tabLive,exam:tabExam,apps:tabApps,res:tabRes,kyc:tabKyc})[AD.tab]()}catch(e){$('#tabc').innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`}
+  if(S.role!=='owner'&&!['dash','apps'].includes(AD.tab))AD.tab='dash';
+  try{await ({adm:tabAdm,dash:tabDash,exam:tabExam,apps:tabApps,res:tabRes,kyc:tabKyc})[AD.tab]()}catch(e){$('#tabc').innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`}
 }
 act.tab=b=>{AD.tab=b.dataset.k;renderAdmin()};
 act.tostu=()=>{S.mode='student';home()};
 
-/* ---------- লাইভ মনিটর ---------- */
-async function tabLive(){
-  const e=ex();
-  if(!e)return $('#tabc').innerHTML=`<div class="card"><p>আগে পরীক্ষা তৈরি করুন।</p></div>`;
-  $('#tabc').innerHTML=`<div class="card"><h2><span class="tag live">LIVE</span> ${esc(e.title)}</h2><p>রিয়েল-টাইম ট্যাব/ফুলস্ক্রিন/স্পিড রিস্ক দেখাচ্ছে।</p>
-  <div class="tabs">${[['all','সবাই'],['live','চলমান'],['suspicious','সন্দেহজনক'],['failed','বাতিল']].map(([k,t])=>`<button data-a="lfilter" data-k="${k}" class="${AD.liveFilter===k?'on':''}">${t}</button>`).join('')}</div></div><div id="lbox"></div>`;
-  const q=query(collection(db,'attempts'),where('examId','==',e.id));
-  S.unsubLive=onSnapshot(q,snap=>{
-    AD.liveRows=snap.docs.map(d=>{
-      const x=d.data(),risk=x.riskScore??((x.flags||0)*2);
-      const st=x.failed?'failed':x.done?'done':(risk>=6||(x.flags||0)>=3)?'suspicious':'live';
-      return {id:d.id,...x,risk,st};
-    }).sort((a,b)=>b.risk-a.risk);
-    renderLiveRows();
-  });
-}
-act.lfilter=b=>{AD.liveFilter=b.dataset.k;tabLive()};
-function renderLiveRows(){
-  const box=$('#lbox');if(!box)return;
-  const rows=AD.liveRows.filter(x=>AD.liveFilter==='all'?true:x.st===AD.liveFilter);
-  if(!rows.length){box.innerHTML=`<div class="card"><p>এই ফিল্টারে কেউ নেই।</p></div>`;return}
-  box.innerHTML=rows.map(x=>{
-    const qAud=x.qAudit||{};
-    const audLines=Object.entries(qAud).map(([qi,v])=>`Q${+qi+1}: ${Math.round((v.spentMs||0)/1000)}s / ${v.changes||0} বদল`).join(' · ');
-    const tel=(x.telemetry||[]).slice(-6).map(t=>`[${t.type} Q${t.q} +${t.weight}]`).join(' ');
-    return `<div class="card"><h2>${esc(x.name||'—')} <span class="tag ${x.st==='failed'?'bad':x.st==='suspicious'?'bad':x.st==='live'?'live':'ok'}">${x.st==='failed'?'বাতিল':x.st==='suspicious'?'সন্দেহজনক':x.st==='live'?'চলমান':'জমা'}</span></h2>
-    <p>রিস্ক স্কোর: <b style="color:${x.risk>=6?'var(--bad)':'var(--gold)'}">${bn(x.risk)}</b> · ফ্ল্যাগ: <b>${bn(x.flags||0)}</b> · প্রশ্ন: <b>${bn((x.idx||0)+1)}</b> · ডিভাইস: <code>${esc(x.deviceHash||'—')}</code></p>
-    ${audLines?`<p>টাইমিং: ${esc(audLines)}</p>`:''}
-    ${tel?`<div class="logbox">${esc(tel)}</div>`:''}
-    <div class="row">
-      ${!x.done&&!x.failed?`<button class="y" data-a="forcesubmit" data-id="${esc(x.id)}">Force Submit</button>`:''}
-      <button class="n" data-a="fail" data-id="${esc(x.id)}" data-v="${x.failed?0:1}">${x.failed?'ফেল তুলে নিন':'ফেল করুন'}</button>
-    </div></div>`;
-  }).join('');
-}
-act.forcesubmit=async b=>{
-  if(!confirm('এই শিক্ষার্থীর পরীক্ষা এখনই জমা করবেন?'))return;
-  await updateDoc(doc(db,'attempts',b.dataset.id),{done:true,doneAt:serverTimestamp(),forcedByOwner:true});
-  toast('Force Submit সম্পন্ন');
-};
-
-/* ---------- KYC ---------- */
+/* ---------- অ্যাডমিন: KYC ---------- */
 async function tabKyc(){
   const q=await getDocs(collection(db,'kyc'));
   AD.kl=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
@@ -721,8 +417,6 @@ act.kycact=async b=>{
   try{await w.commit();toast('হয়েছে')}catch(e){toast(e.message)}
   renderAdmin();
 };
-
-/* ---------- ড্যাশবোর্ড + Audit Export ---------- */
 async function tabDash(){
   const e=ex();if(!e)return $('#tabc').innerHTML=`<div class="card"><p>আগে "পরীক্ষা" ট্যাবে নতুন পরীক্ষা তৈরি করুন।</p></div>`;
   const [a,t,r]=await Promise.all(['apps','attempts','results'].map(c=>getDocs(query(collection(db,c),where('examId','==',e.id)))));
@@ -731,8 +425,8 @@ async function tabDash(){
   const c=(n,l)=>`<div class="stat"><b>${bn(n)}</b><span>${l}</span></div>`;
   $('#tabc').innerHTML=`<div class="card"><h2>${esc(e.title)}</h2><p>${fmt(e.s)} → ${fmt(e.en)}</p></div><div class="stats">`+
     c(ap.length,'মোট আবেদন')+c(ap.filter(x=>x.status==='pending').length,'অপেক্ষমাণ')+c(ap.filter(x=>x.status==='approved').length,'অনুমোদিত')+
-    c(at.length,'পরীক্ষা দিয়েছে')+c(at.filter(x=>(x.riskScore??(x.flags||0)*2)>=6||(x.flags||0)>=3).length,'সন্দেহজনক')+c(avg,'গড় নম্বর')+
-    `</div><div class="card"><button class="btn" data-a="apprall">সব অপেক্ষমাণ একসাথে অনুমোদন</button>${S.role==='owner'?'<button class="btn" data-a="csv">ফলাফল Excel (CSV) ডাউনলোড</button><button class="ghost" style="width:100%;margin-top:8px" data-a="auditjson">সম্পূর্ণ Audit JSON ডাউনলোড</button>':''}</div>`;
+    c(at.length,'পরীক্ষা দিয়েছে')+c(at.filter(x=>(x.flags||0)>=3).length,'সন্দেহজনক')+c(avg,'গড় নম্বর')+
+    `</div><div class="card"><button class="btn" data-a="apprall">সব অপেক্ষমাণ একসাথে অনুমোদন</button>${S.role==='owner'?'<button class="btn" data-a="csv">ফলাফল Excel (CSV) ডাউনলোড</button>':''}</div>`;
 }
 act.apprall=async()=>{
   const q=await getDocs(query(collection(db,'apps'),where('examId','==',AD.id),where('status','==','pending')));
@@ -743,37 +437,11 @@ act.apprall=async()=>{
 act.csv=async()=>{
   const g=async c=>{const m={};(await getDocs(query(collection(db,c),where('examId','==',AD.id)))).docs.forEach(d=>m[d.id]=d.data());return m};
   const [R,T,P]=await Promise.all([g('results'),g('attempts'),g('apps')]);
-  const rows=Object.keys(R).map(k=>[P[k]?.name||R[k].name,P[k]?.phone||'',P[k]?.inst||'',P[k]?.batch||'',R[k].score,R[k].failed?'হ্যাঁ':'না',T[k]?.flags||0,T[k]?.riskScore||0,T[k]?.deviceHash||'']).sort((a,b)=>b[4]-a[4]);
-  rows.unshift(['নাম','ফোন','ডিপার্টমেন্ট','ব্যাচ','নম্বর','ফেল','ট্যাব বদল','রিস্ক স্কোর','ডিভাইস হ্যাশ']);
+  const rows=Object.keys(R).map(k=>[P[k]?.name||R[k].name,P[k]?.phone||'',P[k]?.inst||'',P[k]?.batch||'',R[k].score,R[k].failed?'হ্যাঁ':'না',T[k]?.flags||0]).sort((a,b)=>b[4]-a[4]);
+  rows.unshift(['নাম','ফোন','ডিপার্টমেন্ট','ব্যাচ','নম্বর','ফেল','ট্যাব বদল']);
   const csv='\ufeff'+rows.map(r=>r.map(c=>{c=String(c??'');if(/^[=+\-@]/.test(c))c="'"+c;return '"'+c.replace(/"/g,'""')+'"'}).join(',')).join('\n');
-  downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8'}),'result_'+AD.id+'.csv');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='result.csv';a.click();
 };
-act.auditjson=async()=>{
-  const g=async c=>(await getDocs(query(collection(db,c),where('examId','==',AD.id)))).docs.map(d=>({id:d.id,...d.data()}));
-  const [apps,attempts,results]=await Promise.all([g('apps'),g('attempts'),g('results')]);
-  const bundle={exportedAt:new Date().toISOString(),exam:ex(),counts:{apps:apps.length,attempts:attempts.length,results:results.length},apps,attempts,results};
-  downloadBlob(new Blob([JSON.stringify(bundle,null,2)],{type:'application/json'}),'audit_'+AD.id+'.json');
-  toast('Audit JSON ডাউনলোড হয়েছে');
-};
-
-/* ---------- পরীক্ষা তৈরি/সম্পাদনা + লাইভ ভ্যালিডেটর ---------- */
-function renderQValidator(){
-  const box=$('#qval');if(!box)return;
-  const raw=val('x_q'), sec=Math.max(5,Math.round(+val('x_p')||25));
-  if(!raw){box.innerHTML='প্রশ্ন লিখলে ৫টি স্টেটমেন্ট ও T/F যাচাই এখানে দেখাবে।';return}
-  const blocks=raw.split(/\n\s*\n/).filter(Boolean);
-  let ok=0;const errs=[];
-  blocks.forEach((b,idx)=>{
-    const L=b.trim().split('\n').map(x=>x.trim()).filter(Boolean);
-    if(L.length!==6){errs.push(`Q${idx+1}: ৬ লাইন লাগবে (পেয়েছি ${L.length})`);return}
-    const badLine=L.slice(1).find(l=>!/^(.*)\|\s*([TFtf]|সত্য|মিথ্যা)\s*$/.test(l));
-    if(badLine){errs.push(`Q${idx+1}: "| T" বা "| F" নেই`);return}
-    ok+=1;
-  });
-  const totalSec=blocks.length*sec;
-  box.innerHTML=`মোট ব্লক: <b>${bn(blocks.length)}</b> · বৈধ: <b style="color:var(--ok)">${bn(ok)}</b> · আনুমানিক সময়: <b>${bn(Math.floor(totalSec/60))} মি. ${bn(totalSec%60)} সে.</b>`+
-    (errs.length?`<div style="color:var(--bad);margin-top:4px">${esc(errs.slice(0,4).join(' · '))}</div>`:'');
-}
 async function tabExam(){
   const e=ex();let txt='';
   if(e){
@@ -796,9 +464,7 @@ async function tabExam(){
 তৃতীয় | T
 চতুর্থ | F
 পঞ্চম | T">${esc(txt)}</textarea>
-  <div class="logbox" id="qval"></div>
   <div class="row"><button class="ghost" data-a="tobank">ব্যাংকে জমা</button><input id="x_bn" type="number" min="1" placeholder="কতটি" style="margin:0"><button class="ghost" data-a="frombank">ব্যাংক থেকে আনুন</button></div><button class="btn" data-a="saveex">সংরক্ষণ করুন</button><div class="err" id="er"></div></div>`;
-  renderQValidator();
 }
 function parseQ(t){
   return t.trim().split(/\n\s*\n/).map(b=>{
@@ -822,11 +488,8 @@ act.saveex=async b=>{
     w.set(doc(db,'exams',ref.id,'qs','main'),{items:items.map(({t,s})=>({t,s}))});
     w.set(doc(db,'exams',ref.id,'secret','key'),{k:items.map(i=>i.k.map(x=>x?1:0).join(''))});
     await w.commit();AD.id=ref.id;toast('সংরক্ষিত হয়েছে');await adminView();
-  }catch(e){$('#er').textContent=e.message}
-  finally{b.disabled=false}
+  }catch(e){b.disabled=false;$('#er').textContent=e.message}
 };
-
-/* ---------- আবেদন ---------- */
 async function tabApps(){
   if(!AD.id)return $('#tabc').innerHTML=`<div class="card"><p>আগে পরীক্ষা তৈরি করুন।</p></div>`;
   const q=await getDocs(query(collection(db,'apps'),where('examId','==',AD.id)));
@@ -846,22 +509,20 @@ act.st=async b=>{
   }else await updateDoc(ref,{status:b.dataset.v});
   toast('হয়েছে');tabApps();
 };
-
-/* ---------- ফলাফল ও Wipe ---------- */
 async function tabRes(){
   const e=ex();if(!e)return $('#tabc').innerHTML=`<div class="card"><p>আগে পরীক্ষা তৈরি করুন।</p></div>`;
   const q=await getDocs(query(collection(db,'attempts'),where('examId','==',e.id)));
-  const L=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.riskScore||0)-(a.riskScore||0));
+  const L=q.docs.map(d=>({id:d.id,...d.data()}));
   const rs=await getDocs(query(collection(db,'results'),where('examId','==',e.id)));
   const R={};rs.docs.forEach(d=>R[d.id]=d.data());
   $('#tabc').innerHTML=`<div class="card"><p>পরীক্ষা দিয়েছে: <b>${bn(L.length)}</b> জন · ফলাফল: <b>${e.resultsPublished?'প্রকাশিত':'অপ্রকাশিত'}</b></p>
   <button class="btn" data-a="calc">ফলাফল গণনা করুন</button>
   <label style="display:flex;gap:8px;align-items:center;margin-top:10px;color:var(--tx)"><input type="checkbox" id="c_b" style="width:auto;margin:0" ${e.board?'checked':''}>মেধাতালিকা দেখাবে</label><label style="display:flex;gap:8px;align-items:center;margin:6px 0;color:var(--tx)"><input type="checkbox" id="c_r" style="width:auto;margin:0" ${e.review?'checked':''}>উত্তর রিভিউ দেখাবে</label><button class="btn" data-a="pub" style="background:${e.resultsPublished?'var(--bad)':''}">${e.resultsPublished?'ফলাফল বন্ধ করুন':'ফলাফল প্রকাশ করুন'}</button>
-  <div class="row"><button class="n" data-a="wipe">আবেদন ও উত্তর মুছুন</button></div><div class="row"><button class="n" data-a="wipeall">পরীক্ষাসহ সব মুছুন</button></div></div>`+
-  L.map(x=>`<div class="card"><h2>${esc(x.name)} ${(x.riskScore??(x.flags||0)*2)>=6?'<span class="tag bad">সন্দেহ</span> ':''}${x.failed?'<span class="tag bad">ফেল</span>':x.done?'<span class="tag ok">জমা</span>':'<span class="tag">চলছে</span>'}</h2>
-  <p>ট্যাব/অ্যাপ বদল: <b style="color:${x.flags?'var(--bad)':'inherit'}">${bn(x.flags||0)} বার</b> · রিস্ক: <b>${bn(x.riskScore||0)}</b></p>${(x.log||[]).length?`<p>${esc(x.log.join(', '))}</p>`:''}
+  <div class="row"><button class="n" data-a="wipe">আবেদন ও উত্তর মুছুন (ফলাফল থাকবে)</button></div><div class="row"><button class="n" data-a="wipeall">পরীক্ষাসহ সব মুছুন</button></div></div>`+
+  L.map(x=>`<div class="card"><h2>${esc(x.name)} ${(x.flags||0)>=3?'<span class="tag bad">সন্দেহ</span> ':''}${x.failed?'<span class="tag bad">ফেল</span>':x.done?'<span class="tag ok">জমা</span>':'<span class="tag">চলছে</span>'}</h2>
+  <p>ট্যাব/অ্যাপ বদল: <b style="color:${x.flags?'var(--bad)':'inherit'}">${bn(x.flags||0)} বার</b></p>${(x.log||[]).length?`<p>${esc(x.log.join(', '))}</p>`:''}
   <p>প্রাপ্ত নম্বর: <b>${R[x.id]?bn(R[x.id].score):'—'}</b></p>
-  <div class="row"><button class="n" data-a="fail" data-id="${esc(x.id)}" data-v="${x.failed?0:1}">${x.failed?'ফেল তুলে নিন':'ফেল করুন'}</button></div></div>`).join('');
+  <div class="row"><button class="n" data-a="fail" data-id="${x.id}" data-v="${x.failed?0:1}">${x.failed?'ফেল তুলে নিন':'ফেল করুন'}</button></div></div>`).join('');
 }
 act.fail=async b=>{await updateDoc(doc(db,'attempts',b.dataset.id),{failed:b.dataset.v==='1'});tabRes()};
 act.calc=async b=>{
@@ -878,7 +539,6 @@ act.calc=async b=>{
     });
     await w.commit();toast('গণনা সম্পন্ন');
   }catch(er){toast(er.message)}
-  finally{b.disabled=false}
   tabRes();
 };
 async function wipe(col,examId){
@@ -886,7 +546,7 @@ async function wipe(col,examId){
   for(let i=0;i<q.docs.length;i+=400){const w=writeBatch(db);q.docs.slice(i,i+400).forEach(d=>w.delete(d.ref));await w.commit()}
 }
 act.wipe=async()=>{
-  if(!confirm('এই পরীক্ষার সব আবেদন ও উত্তর মুছে যাবে। আগে Audit JSON ডাউনলোড করেছেন তো?'))return;
+  if(!confirm('এই পরীক্ষার সব আবেদন, উত্তর ও ফলাফল মুছে যাবে, ফলাফলের নম্বর থাকবে। নিশ্চিত?'))return;
   for(const c of['apps','attempts'])await wipe(c,AD.id);
   toast('মুছে ফেলা হয়েছে');tabRes();
 };
@@ -910,11 +570,11 @@ act.frombank=async()=>{
   const q=await getDocs(collection(db,'bank')),L=shuf(q.docs.map(d=>d.data()),Math.random).slice(0,+val('x_bn')||10);
   if(!L.length)return toast('ব্যাংক খালি');
   const t=L.map(x=>[x.t,...x.s.map((s,j)=>s+' | '+(x.k[j]==='1'?'T':'F'))].join('\n')).join('\n\n'),a=$('#x_q');
-  a.value=(a.value.trim()?a.value.trim()+'\n\n':'')+t;renderQValidator();toast(bn(L.length)+'টি যোগ হয়েছে');
+  a.value=(a.value.trim()?a.value.trim()+'\n\n':'')+t;toast(bn(L.length)+'টি যোগ হয়েছে');
 };
 async function tabAdm(){
   const q=await getDocs(collection(db,'admins'));
-  $('#tabc').innerHTML=`<div class="card"><h2>সহকারী যোগ করুন</h2><small class="h">সহকারী শুধু ড্যাশবোর্ড, লাইভ মনিটর ও আবেদন দেখতে/অনুমোদন করতে পারবেন। Authentication → Users থেকে তার UID দিন।</small><input id="a_u" placeholder="User UID"><button class="btn" data-a="addadm">সহকারী করুন</button></div>`+
+  $('#tabc').innerHTML=`<div class="card"><h2>সহকারী যোগ করুন</h2><small class="h">সহকারী শুধু ড্যাশবোর্ড দেখতে এবং আবেদন অনুমোদন/বাতিল করতে পারবেন। Authentication → Users থেকে তার UID দিন।</small><input id="a_u" placeholder="User UID"><button class="btn" data-a="addadm">সহকারী করুন</button></div>`+
   q.docs.map(d=>`<div class="card"><p style="word-break:break-all">${esc(d.id)} · <b>${d.data().role==='owner'?'মালিক':'সহকারী'}</b></p>${d.id!==S.user.uid?`<div class="row"><button class="n" data-a="rmadm" data-id="${esc(d.id)}">সরান</button></div>`:''}</div>`).join('');
 }
 act.addadm=async()=>{const u=val('a_u');if(!u)return;await setDoc(doc(db,'admins',u),{role:'helper'});toast('যোগ হয়েছে');tabAdm()};
