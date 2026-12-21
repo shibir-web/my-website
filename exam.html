@@ -117,6 +117,19 @@ small.h{display:block;color:var(--mu);font-size:12.5px;margin:-6px 0 10px}
 #lb img{display:block;margin:64px auto 24px;max-width:100%;cursor:zoom-in}
 #lb.z img{max-width:none;width:220%;margin:64px 0 24px;cursor:zoom-out}
 #lbx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:51;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold);font-size:26px;line-height:1}
+.hud-box{position:relative;margin:12px 0 4px;padding:16px 14px 12px;border-radius:18px;background:linear-gradient(180deg,rgba(8,36,27,.92),rgba(3,18,13,.96));border:1px solid rgba(232,201,106,.38);box-shadow:inset 0 0 28px rgba(143,227,176,.08),0 12px 30px rgba(0,0,0,.45);overflow:hidden}
+.hud-box::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to bottom,rgba(232,201,106,.05) 0px,rgba(232,201,106,.05) 1px,transparent 1px,transparent 5px);pointer-events:none}
+.hud-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;color:var(--mu);margin-bottom:6px}
+.hud-snd{background:rgba(240,210,122,.1);border:1px solid var(--line);color:var(--gold);border-radius:99px;padding:3px 10px;font-size:12px;font-weight:700}
+.big.hud-num{margin:4px 0 10px;font-size:40px;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-variant-numeric:tabular-nums;letter-spacing:.1em;color:var(--gold);text-shadow:0 0 22px rgba(240,210,122,.45)}
+.hud-box.warn{border-color:rgba(255,209,102,.65)}
+.hud-box.warn .big.hud-num{color:var(--warn);text-shadow:0 0 24px rgba(255,209,102,.6)}
+.hud-box.crit{border-color:rgba(255,154,138,.85);animation:hudPulse .65s ease-in-out infinite alternate}
+.hud-box.crit .big.hud-num{color:var(--bad);text-shadow:0 0 28px rgba(255,154,138,.85)}
+@keyframes hudPulse{from{box-shadow:0 0 0 rgba(255,154,138,0)}to{box-shadow:0 0 26px rgba(255,154,138,.35)}}
+.hud-rail{height:5px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden}
+.hud-rail i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),var(--gold));transition:width .25s linear}
+.hud-box.crit .hud-rail i{background:linear-gradient(90deg,var(--warn),var(--bad))}
 </style>
 </head>
 <body>
@@ -165,8 +178,57 @@ const shuf=(arr,r)=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1
 const norm=d=>({...d.data(),id:d.id,s:d.data().startAt.toMillis(),en:d.data().endAt.toMillis()});
 const val=id=>($('#'+id)?.value||'').trim();
 
+let hudAudio=null,hudMuted=false,hudLastSec=-1;
+function hudUnlock(){
+  try{
+    const AC=window.AudioContext||window.webkitAudioContext;
+    if(!AC)return;
+    if(!hudAudio)hudAudio=new AC();
+    if(hudAudio.state==='suspended')hudAudio.resume();
+  }catch(_){}
+}
+document.addEventListener('pointerdown',hudUnlock,{passive:true});
+
+function tone(freq,dur,vol,delay=0,type='sine'){
+  if(hudMuted||!hudAudio||hudAudio.state!=='running')return;
+  const t=hudAudio.currentTime+delay,o=hudAudio.createOscillator(),g=hudAudio.createGain();
+  o.type=type;o.frequency.setValueAtTime(freq,t);
+  g.gain.setValueAtTime(0.0001,t);
+  g.gain.exponentialRampToValueAtTime(vol,t+0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(hudAudio.destination);
+  o.start(t);o.stop(t+dur+0.02);
+}
+
+function hudBeep(secLeft){
+  if(secLeft<=0||secLeft===hudLastSec)return;
+  hudLastSec=secLeft;
+  if(secLeft<=10){
+    tone(1180,0.09,0.09,0,'square');
+    tone(1480,0.09,0.09,0.12,'square');
+  }else if(secLeft<=30){
+    tone(860,0.08,0.05,0,'triangle');
+  }
+}
+
+function paintHud(boxId,numId,barId,leftMs,totalMs){
+  const box=$(boxId),num=$(numId),bar=$(barId);
+  if(!box||!num)return;
+  const sec=Math.max(0,Math.ceil(leftMs/1000));
+  const h=Math.floor(sec/3600),m=Math.floor((sec%3600)/60),s=sec%60;
+  const raw=h>0
+    ? `${h}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`
+    : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  num.textContent=bn(raw);
+  box.classList.toggle('warn',sec>10&&sec<=30);
+  box.classList.toggle('crit',sec>0&&sec<=10);
+  if(bar&&totalMs>0)bar.style.width=Math.max(0,Math.min(100,(leftMs/totalMs)*100))+'%';
+  hudBeep(sec);
+}
+
 function stopTimers(){
   clearInterval(S.tk);S.tk=null;
+  hudLastSec=-1;
   if(S.unsubLive){S.unsubLive();S.unsubLive=null}
 }
 
@@ -226,6 +288,7 @@ app.addEventListener('input',ev=>{
 $('#lbx').onclick=()=>{$('#lb').className=''};
 $('#lbi').onclick=()=>$('#lb').classList.toggle('z');
 act.zoom=b=>{$('#lbi').src=b.src;$('#lb').className='on'};
+act.mute=b=>{hudUnlock();hudMuted=!hudMuted;b.textContent=hudMuted?'MUTED':'SOUND'};
 
 /* ---------- লগইন ---------- */
 function loginView(){
@@ -351,6 +414,7 @@ async function home(){
   const aid=e.id+'_'+u.uid;
   const [ap,at]=await Promise.all([getDoc(doc(db,'apps',aid)),getDoc(doc(db,'attempts',aid))]);
   h+=`<div class="card"><h2>${esc(e.title)}</h2><p>শুরু: <b>${fmt(e.s)}</b></p><p>শেষ: <b>${fmt(e.en)}</b></p><p>প্রশ্ন: <b>${bn(e.qCount||0)}টি</b> · প্রতি প্রশ্ন সর্বোচ্চ <b>${bn(e.secPerQ)} সেকেন্ড</b> · প্রতিটি স্টেটমেন্ট <b>০.২</b></p></div>`;
+  let startCd=false;
   if(!ap.exists()){
     h+= now()<e.en ? `<div class="card"><h2>পরীক্ষার আবেদন</h2><span class="tag ok">KYC সম্পন্ন</span>
     <p style="margin-top:8px">নাম: <b>${esc(S.me.name)}</b></p><p>ডিপার্টমেন্ট: <b>${esc(S.me.dept||'—')}</b></p><p>মোবাইল: <b>${esc(S.me.phone)}</b></p>
@@ -369,14 +433,27 @@ async function home(){
               : `<div class="card"><p>ফলাফল পাওয়া যায়নি।</p></div>`;
         }else h+=`<div class="card"><span class="tag ok">${A?'পরীক্ষা জমা হয়েছে':'সময় শেষ'}</span><p style="margin-top:8px">ফলাফল প্রকাশের অপেক্ষা করুন।</p></div>`;
       }else if(now()<e.s){
-        h+=`<div class="card"><span class="tag ok">অনুমোদিত</span><p style="margin-top:8px">পরীক্ষা শুরু হতে বাকি</p><div class="big" id="cd"></div></div>`;
-        S.tk=setInterval(()=>{const l=e.s-now();if(l<=0){clearInterval(S.tk);home()}else{const c=$('#cd');if(c)c.textContent=bn(Math.floor(l/36e5))+':'+bn(String(Math.floor(l/6e4)%60).padStart(2,'0'))+':'+bn(String(Math.floor(l/1e3)%60).padStart(2,'0'))}},500);
+        startCd=true;
+        h+=`<div class="card"><span class="tag ok">অনুমোদিত</span><p style="margin-top:8px">পরীক্ষা শুরু হতে বাকি</p>
+          <div class="hud-box" id="h_cd">
+            <div class="hud-top"><span>SYNC COUNTDOWN</span><button class="hud-snd" type="button" data-a="mute">${hudMuted?'MUTED':'SOUND'}</button></div>
+            <div class="big hud-num" id="cd">--:--</div>
+            <div class="hud-rail"><i id="cd_b"></i></div>
+          </div>
+        </div>`;
       }else{
         h+=`<div class="card"><span class="tag ok live">পরীক্ষা চলছে</span><p style="margin:8px 0">শেষ হবে ${fmt(e.en)}। একবার পরের প্রশ্নে গেলে আগের প্রশ্নে ফেরা যাবে না। ট্যাব বদল, ফুলস্ক্রিন ছাড়া ও অস্বাভাবিক দ্রুত উত্তর লাইভ মনিটরে রেকর্ড হয়।</p><button class="btn" data-a="start">${A?'চালিয়ে যান':'পরীক্ষা শুরু করুন'}</button></div>`;
       }
     }
   }
-  app.innerHTML=h;profile();
+  app.innerHTML=h;
+  if(startCd){
+    const total=Math.max(1,e.s-(e.createdAt?.toMillis?.()||now()));
+    const tick=()=>{const l=e.s-now();if(l<=0){clearInterval(S.tk);home()}else paintHud('#h_cd','#cd','#cd_b',l,total)};
+    tick();
+    S.tk=setInterval(tick,500);
+  }
+  profile();
 }
 async function profile(){
   const e=S.exam,div=document.createElement('div');app.appendChild(div);let h='';
@@ -535,7 +612,7 @@ async function adminView(){
   stopTimers();
   const q=await getDocs(query(collection(db,'exams'),orderBy('startAt','desc'),limit(30)));
   AD.exams=q.docs.map(norm);
-  if(S.role==='owner')for(const e of AD.exams)if(!e.cleaned&&e.en<now()-6048e5){
+  if(S.role==='owner')for(const e of AD.exams)if(e.en<now()-6048e5){
     const rs=await getDocs(query(collection(db,'results'),where('examId','==',e.id),limit(1)));
     if(rs.empty)toast('⚠ "'+e.title+'" এর ফলাফল গণনা হয়নি');
   }
