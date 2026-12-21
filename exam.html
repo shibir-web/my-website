@@ -4,62 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>সাপ্তাহিক পরীক্ষা</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+JP:wght@700&text=試験管理" rel="stylesheet">
 <style>
-:root{--bg:#04140f;--bg2:#0a2219;--card:#0e2d22;--line:rgba(212,175,55,.3);--gold:#e8c96a;--gold2:#b8912a;--tx:#f4efdc;--mu:#a3bfb0;--ok:#8fe3b0;--bad:#ff9a8a;color-scheme:dark}
+:root{--bg:#04050d;--bg2:#090c1c;--card:#0b0f24;--line:rgba(0,229,255,.28);--gold:#00e5ff;--gold2:#ff2e93;--tx:#e8f4ff;--mu:#8ea3c4;--ok:#5dffb0;--bad:#ff6b8a;color-scheme:dark}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--tx);font-family:'Hind Siliguri',sans-serif;line-height:1.65;min-height:100vh}
-#app{max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
+body{background:radial-gradient(700px 420px at 90% -5%,rgba(255,46,147,.16),transparent 60%),radial-gradient(700px 420px at -5% 105%,rgba(0,229,255,.14),transparent 60%),var(--bg);background-attachment:fixed;color:var(--tx);font-family:'Hind Siliguri','Noto Sans JP',sans-serif;line-height:1.65;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(0,229,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.05) 1px,transparent 1px);background-size:36px 36px;-webkit-mask-image:linear-gradient(#000,transparent 85%);mask-image:linear-gradient(#000,transparent 85%)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:60;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+#app{position:relative;max-width:720px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 40px)}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
 .top a{color:var(--gold);text-decoration:none}
-h1{font-size:24px;margin:6px 0 12px;color:var(--gold)}
+h1{font-size:26px;margin:6px 0 14px;color:var(--tx);text-shadow:0 0 18px rgba(0,229,255,.45)}
+h1::before{content:'試験';display:block;font-family:'Noto Sans JP','Hind Siliguri',sans-serif;font-size:12px;color:var(--gold2);letter-spacing:.35em;text-shadow:none}
 h2{font-size:19px;line-height:1.5;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.card{background:linear-gradient(160deg,rgba(0,229,255,.05),rgba(255,46,147,.02)),var(--card);border:1px solid var(--line);border-left:3px solid var(--gold2);border-radius:8px;padding:18px;margin-bottom:14px;box-shadow:0 10px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.05)}
 .card p{color:var(--mu);font-size:15px;margin:3px 0}
 .card b{color:var(--tx)}
-input,select,textarea{width:100%;padding:12px 14px;margin:4px 0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit;font-size:16px;outline:none}
+input,select,textarea{width:100%;padding:12px 14px;margin:4px 0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font:inherit;font-size:16px;outline:none}
 textarea{min-height:240px;font-size:14px}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(0,229,255,.15)}
 label{font-size:13.5px;color:var(--mu)}
 button{font:inherit;cursor:pointer}
-.btn{width:100%;border:0;padding:13px;border-radius:99px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1300;font-weight:700;font-size:16px;margin-top:6px}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{width:100%;border:0;padding:13px;border-radius:6px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#03060f;font-weight:700;font-size:16px;margin-top:6px;box-shadow:0 0 22px rgba(0,229,255,.3);transition:transform .15s}
+.btn:active{transform:scale(.97)}
 .btn:disabled{opacity:.5}
-.ghost{background:none;border:1px solid var(--line);color:var(--gold);border-radius:99px;padding:7px 16px;font-size:14px}
-.gb{width:100%;padding:13px;border-radius:99px;border:0;background:#fff;color:#222;font-weight:600;font-size:16px;margin-bottom:12px}
-.tabs{display:flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.05);border-radius:14px;padding:4px;margin-bottom:14px}
-.tabs button{flex:1 1 auto;border:0;background:none;color:var(--mu);padding:10px 8px;border-radius:11px;font-weight:600;font-size:14px}
-.tabs button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1300}
+.ghost{background:none;border:1px solid var(--line);color:var(--gold);border-radius:6px;padding:7px 16px;font-size:14px}
+.gb{width:100%;padding:13px;border-radius:6px;border:0;background:#fff;color:#222;font-weight:600;font-size:16px;margin-bottom:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:8px;padding:4px;margin-bottom:14px}
+.tabs button{flex:1 1 auto;border:0;background:none;color:var(--mu);padding:10px 8px;border-radius:6px;font-weight:600;font-size:14px}
+.tabs button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#03060f}
 .row{display:flex;gap:8px;margin-top:10px}
-.row button{flex:1;border:0;border-radius:12px;padding:10px;font-weight:700}
-.y{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1300}
-.n{background:rgba(255,138,138,.15);color:var(--bad);border:1px solid rgba(255,138,138,.3)!important}
-.tag{display:inline-block;padding:2px 12px;border-radius:99px;font-size:13px;border:1px solid var(--line);color:var(--gold)}
+.row button{flex:1;border:0;border-radius:6px;padding:10px;font-weight:700}
+.y{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#03060f}
+.n{background:rgba(255,107,138,.13);color:var(--bad);border:1px solid rgba(255,107,138,.35)!important}
+.tag{display:inline-block;padding:2px 12px;border-radius:4px;font-size:13px;border:1px solid var(--line);color:var(--gold)}
 .tag.ok{color:var(--ok)}.tag.bad{color:var(--bad)}
-.big{font-size:44px;font-weight:700;color:var(--gold);text-align:center;margin:10px 0}
+.big{font-size:44px;font-weight:700;color:var(--gold);text-align:center;margin:10px 0;text-shadow:0 0 22px rgba(0,229,255,.6)}
 .bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;color:var(--mu)}
-.bar b{font-size:30px;color:var(--gold)}
-.pg{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:18px}
-.pg i{display:block;height:100%;background:var(--gold);width:100%}
-.st{padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
+.pg{height:5px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin-bottom:18px}
+.pg i{display:block;height:100%;background:var(--gold);width:100%;box-shadow:0 0 10px var(--gold)}
+.st{padding:14px;border-radius:8px;background:var(--card);border:1px solid var(--line);margin-bottom:10px}
 .st p{margin-bottom:10px;font-size:16px}
 .tf{display:flex;gap:8px}
-.tf button{flex:1;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font-weight:600}
-.tf button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#1a1300;border-color:transparent}
+.tf button{flex:1;padding:10px;border-radius:6px;border:1px solid var(--line);background:var(--bg2);color:var(--tx);font-weight:600;transition:box-shadow .15s}
+.tf button.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#03060f;border-color:transparent;box-shadow:0 0 16px rgba(0,229,255,.45)}
 .ex{user-select:none;-webkit-user-select:none}
+.ring{position:relative;width:92px;height:92px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:6}
+.ring .rb{stroke:rgba(255,255,255,.08)}
+.ring .rf{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:276.46;stroke-dashoffset:0;transition:stroke-dashoffset .25s linear,stroke .3s;filter:drop-shadow(0 0 7px var(--gold))}
+.ring b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:30px;color:var(--tx);text-shadow:0 0 12px rgba(0,229,255,.7)}
+.ex.warn .rf{stroke:#ffb347;filter:drop-shadow(0 0 7px #ffb347)}.ex.warn .pg i{background:#ffb347;box-shadow:0 0 10px #ffb347}
+.ex.danger .rf{stroke:var(--bad);filter:drop-shadow(0 0 10px var(--bad))}.ex.danger .pg i{background:var(--bad);box-shadow:0 0 10px var(--bad)}
+.ex.danger .ring b{color:var(--bad);text-shadow:0 0 14px var(--bad);animation:pl .5s infinite alternate}
+@keyframes pl{to{transform:scale(1.2)}}
+.wm{position:fixed;inset:0;z-index:5;pointer-events:none;display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(-25deg);font-size:20px;color:rgba(0,229,255,.07);word-break:break-all;padding:20px}
 .err{color:var(--bad);font-size:14px;min-height:20px;margin-top:6px}
-#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#1a1300;padding:10px 20px;border-radius:99px;font-weight:600;display:none;z-index:99}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#03060f;padding:10px 20px;border-radius:6px;font-weight:600;display:none;z-index:99;box-shadow:0 0 24px rgba(0,229,255,.5)}
 a.tel{color:var(--gold)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 6px;text-align:center}
-.stat b{display:block;font-size:26px;color:var(--gold)}.stat span{font-size:12.5px;color:var(--mu)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 6px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--gold);text-shadow:0 0 12px rgba(0,229,255,.5)}.stat span{font-size:12.5px;color:var(--mu)}
 small.h{display:block;color:var(--mu);font-size:12.5px;margin:-6px 0 10px}
-#kprev{display:none;width:100%;border-radius:12px;border:1px solid var(--line);margin:4px 0 10px}
-.idp{display:block;width:100%;border-radius:12px;border:1px solid var(--line);margin:10px 0;cursor:zoom-in;background:#000}
+#kprev{display:none;width:100%;border-radius:8px;border:1px solid var(--line);margin:4px 0 10px}
+.idp{display:block;width:100%;border-radius:8px;border:1px solid var(--line);margin:10px 0;cursor:zoom-in;background:#000}
 #lb{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.96);display:none;overflow:auto}
 #lb.on{display:block}
 #lb img{display:block;margin:64px auto 24px;max-width:100%;cursor:zoom-in}
 #lb.z img{max-width:none;width:220%;margin:64px 0 24px;cursor:zoom-out}
 #lbx{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);right:12px;z-index:51;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--gold);font-size:26px;line-height:1}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -69,7 +85,7 @@ small.h{display:block;color:var(--mu);font-size:12.5px;margin:-6px 0 10px}
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,doc,getDoc,getDocFromServer,getDocs,setDoc,updateDoc,collection,query,orderBy,limit,where,serverTimestamp,Timestamp,increment,arrayUnion,writeBatch,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,doc,getDoc,getDocFromServer,getDocs,setDoc,onSnapshot,updateDoc,collection,query,orderBy,limit,where,serverTimestamp,Timestamp,increment,arrayUnion,writeBatch,deleteDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ====== Firebase config (index.html এর সাথে একই) ====== */
 const firebaseConfig = {
@@ -87,7 +103,7 @@ const DEPTS=["Medical Technology (Laboratory)","Medical Technology (Radiology & 
 
 const fb=initializeApp(firebaseConfig), auth=getAuth(fb), db=getFirestore(fb);
 const S={user:null,isAdmin:false,role:'',off:0,exam:null,mode:'',tk:null,prof:null,me:null};
-const AD={tab:'dash',exams:[],id:null,kf:'pending',kl:[]};
+const AD={tab:'dash',exams:[],id:null,kf:'pending',kl:[],unsub:null};
 const $=s=>document.querySelector(s), app=$('#app');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>Date.now()+S.off;
@@ -101,10 +117,15 @@ const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.i
 const shuf=(arr,r)=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr};
 const norm=d=>({...d.data(),id:d.id,s:d.data().startAt.toMillis(),en:d.data().endAt.toMillis()});
 const act={};
+const unsub=()=>{if(AD.unsub){AD.unsub();AD.unsub=null}};
 app.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b&&act[b.dataset.a])act[b.dataset.a](b)});
 app.addEventListener('change',ev=>{if(ev.target.id==='k_photo')previewPhoto(ev.target)});
 app.addEventListener('input',ev=>{if(ev.target.id==='kq')renderKyc()});
 const val=id=>($('#'+id)?.value||'').trim();
+
+/* ---------- বিপ সাউন্ড ---------- */
+let AC=null;
+const beep=(f=880,d=.15,v=.25)=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(_){}};
 
 /* ---------- ছবি জুম (লাইটবক্স) ---------- */
 $('#lbx').onclick=()=>{$('#lb').className=''};
@@ -122,7 +143,7 @@ const fail=e=>{const x=$('#er');if(x)x.textContent=e.message;else toast(e.messag
 act.google=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
 act.emlogin=()=>signInWithEmailAndPassword(auth,val('em'),val('pw')).catch(fail);
 act.emreg=()=>createUserWithEmailAndPassword(auth,val('em'),val('pw')).catch(fail);
-act.logout=()=>signOut(auth);
+act.logout=()=>{unsub();signOut(auth)};
 function gateView(msg){
   app.innerHTML=`<div class="top"><a href="index.html">← হোম</a><button class="ghost" data-a="logout">লগআউট</button></div><h1>সাপ্তাহিক পরীক্ষা</h1><div class="card"><p>${msg}</p><p style="margin-top:10px"><a class="tel" href="index.html">মূল সাইটে যান</a></p></div>`;
 }
@@ -260,7 +281,7 @@ async function profile(){
     const q=await getDocs(query(collection(db,'results'),where('uid','==',S.user.uid),where('published','==',true)));
     const L=q.docs.map(d=>d.data()).sort((a,b)=>a.at-b.at);
     if(L.length)h+=`<div class="card"><h2>আমার ফলাফলের ইতিহাস</h2><p>গড় নম্বর: <b>${bn((L.reduce((s,x)=>s+x.score,0)/L.length).toFixed(2))}</b> · পরীক্ষা: <b>${bn(L.length)}টি</b></p><div style="display:flex;align-items:flex-end;justify-content:center;gap:8px;height:100px;margin-top:10px">`+
-      L.slice(-10).map(x=>`<div style="flex:1;max-width:56px;text-align:center"><div style="background:var(--gold);height:${Math.max(3,Math.round(x.score/(x.max||30)*70))}px;border-radius:6px 6px 0 0"></div><small style="font-size:11px;color:var(--mu)">${bn(x.score)}</small></div>`).join('')+`</div></div>`;
+      L.slice(-10).map(x=>`<div style="flex:1;max-width:56px;text-align:center"><div style="background:var(--gold);box-shadow:0 0 10px var(--gold);height:${Math.max(3,Math.round(x.score/(x.max||30)*70))}px;border-radius:4px 4px 0 0"></div><small style="font-size:11px;color:var(--mu)">${bn(x.score)}</small></div>`).join('')+`</div></div>`;
   }catch(_){}
   if(e&&e.resultsPublished&&e.board)try{
     const q=await getDocs(query(collection(db,'results'),where('examId','==',e.id),where('published','==',true),where('board','==',true)));
@@ -290,11 +311,12 @@ act.apply=async b=>{
 
 /* ---------- পরীক্ষা ---------- */
 act.start=()=>{
-  app.innerHTML=`<h1>পরীক্ষার নিয়ম</h1><div class="card"><p>১. প্রতি প্রশ্নের সময় শেষ হলে নিজে পরের প্রশ্নে চলে যাবে।</p><p>২. পরের প্রশ্নে গেলে আগের প্রশ্নে ফেরা যাবে না।</p><p>৩. পরীক্ষা ফুলস্ক্রিনে চলবে। ফুলস্ক্রিন থেকে বের হলে বা অন্য ট্যাব/অ্যাপে গেলে রেকর্ড হবে।</p><p>৪. সন্দেহ হলে অ্যাডমিন ফলাফল বাতিল করতে পারবেন।</p><p>৫. শেষ সময়ের পর কোনো উত্তর নেওয়া হবে না।</p>
+  app.innerHTML=`<h1>পরীক্ষার নিয়ম</h1><div class="card"><p>১. প্রতি প্রশ্নের সময় শেষ হলে নিজে পরের প্রশ্নে চলে যাবে।</p><p>২. পরের প্রশ্নে গেলে আগের প্রশ্নে ফেরা যাবে না।</p><p>৩. পরীক্ষা ফুলস্ক্রিনে চলবে। ফুলস্ক্রিন থেকে বের হলে, অন্য ট্যাব/অ্যাপে গেলে বা ডেভেলপার শর্টকাট চাপলে রেকর্ড হবে।</p><p>৪. সন্দেহ হলে অ্যাডমিন ফলাফল বাতিল করতে পারবেন। অতিরিক্ত নিয়মভঙ্গে পরীক্ষা নিজে থেকেই বাতিল হতে পারে।</p><p>৫. শেষ সময়ের পর কোনো উত্তর নেওয়া হবে না।</p>
   <label style="display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--tx)"><input type="checkbox" id="ag" style="width:auto;margin:0"> আমি সব নিয়ম মেনে চলব</label><button class="btn" data-a="go">শুরু করুন</button></div>`;
 };
 act.go=async()=>{
   if(!$('#ag')?.checked)return toast('নিয়মে সম্মতি দিন');
+  beep(440,.05,.02);
   try{await document.documentElement.requestFullscreen()}catch(_){}
   const e=S.exam,id=e.id+'_'+S.user.uid,ref=doc(db,'attempts',id);
   let a=await getDoc(ref);
@@ -305,25 +327,28 @@ act.go=async()=>{
   const A=a.data();if(A.done||A.failed)return home();
   const qs=(await getDoc(doc(db,'exams',e.id,'qs','main'))).data().items,n=qs.length;
   const r=rng(hash(id)),order=shuf([...qs.keys()],r),sord=qs.map(()=>shuf([0,1,2,3,4],r));
-  let idx=A.idx,qMs=A.qStart.toMillis(),cur=[],last=0,over=false;
+  let idx=A.idx,qMs=A.qStart.toMillis(),cur=[],last=0,over=false,fl=A.flags||0,lastTick=0;
   const per=e.secPerQ*1000;
-  const flag=()=>{if(over||Date.now()-last<1500)return;last=Date.now();
-    updateDoc(ref,{flags:increment(1),log:arrayUnion('প্রশ্ন'+(idx+1)+' @'+new Date(now()).toISOString().slice(11,19))}).catch(()=>{})};
+  const flag=why=>{if(over||Date.now()-last<1500)return;last=Date.now();fl++;beep(200,.4,.2);toast('⚠ সন্দেহজনক কাজ রেকর্ড হয়েছে');
+    updateDoc(ref,{flags:increment(1),log:arrayUnion('প্রশ্ন'+(idx+1)+(typeof why==='string'?' '+why:'')+' @'+new Date(now()).toISOString().slice(11,19))}).catch(()=>{});
+    if(e.maxFlags>0&&fl>=e.maxFlags){cleanup();updateDoc(ref,{failed:true,done:true}).catch(()=>{});toast('অতিরিক্ত নিয়মভঙ্গ, পরীক্ষা বাতিল');home()}};
   const vis=()=>{if(document.hidden||(document.fullscreenEnabled&&!document.fullscreenElement))flag()};
   const stop=ev=>ev.preventDefault();
+  const key=ev=>{const k=(ev.key||'').toLowerCase();if(ev.key==='F12'||ev.key==='PrintScreen'||((ev.ctrlKey||ev.metaKey)&&(['u','s','p','a'].includes(k)||(ev.shiftKey&&['i','j','c'].includes(k))))){ev.preventDefault();flag('কিবোর্ড শর্টকাট')}};
+  document.addEventListener('keydown',key);
   document.addEventListener('visibilitychange',vis);document.addEventListener('fullscreenchange',vis);window.addEventListener('blur',flag);
   ['contextmenu','copy','cut','paste'].forEach(t=>document.addEventListener(t,stop));
-  const cleanup=()=>{over=true;try{document.fullscreenElement&&document.exitFullscreen()}catch(_){}document.removeEventListener('fullscreenchange',vis);clearInterval(S.tk);document.removeEventListener('visibilitychange',vis);window.removeEventListener('blur',flag);['contextmenu','copy','cut','paste'].forEach(t=>document.removeEventListener(t,stop))};
+  const cleanup=()=>{over=true;try{document.fullscreenElement&&document.exitFullscreen()}catch(_){}document.removeEventListener('fullscreenchange',vis);clearInterval(S.tk);document.removeEventListener('visibilitychange',vis);window.removeEventListener('blur',flag);document.removeEventListener('keydown',key);['contextmenu','copy','cut','paste'].forEach(t=>document.removeEventListener(t,stop))};
   const finish=async()=>{cleanup();try{await updateDoc(ref,{done:true,doneAt:serverTimestamp()})}catch(_){}home()};
   const next=async()=>{
     clearInterval(S.tk);idx++;
     if(idx>=n)return finish();
-    updateDoc(ref,{idx,qStart:serverTimestamp()}).catch(()=>{});qMs=now();show();
+    updateDoc(ref,{idx,qStart:serverTimestamp()}).catch(()=>{});qMs=now();lastTick=0;beep(660,.1);setTimeout(()=>beep(880,.12),130);show();
   };
   function show(){
     const q=order[idx],it=qs[q],so=sord[q];
     cur=(A.ans[q]&&idx===A.idx?A.ans[q]:'-----').split('');
-    app.innerHTML=`<div class="ex"><div class="bar"><span>প্রশ্ন ${bn(idx+1)} / ${bn(n)}</span><b id="tm"></b></div><div class="pg"><i id="pb"></i></div><h2>${esc(it.t)}</h2>`+
+    app.innerHTML=`<div class="ex"><div class="wm">${esc(S.me?.name||'')} ${esc(S.user.email||'')}</div><div class="bar"><span>প্রশ্ন ${bn(idx+1)} / ${bn(n)}</span><div class="ring"><svg viewBox="0 0 100 100"><circle class="rb" cx="50" cy="50" r="44"/><circle class="rf" id="rf" cx="50" cy="50" r="44"/></svg><b id="tm"></b></div></div><div class="pg"><i id="pb"></i></div><h2>${esc(it.t)}</h2>`+
       so.map(si=>`<div class="st"><p>${esc(it.s[si])}</p><div class="tf" data-i="${si}"><button data-v="T" class="${cur[si]==='T'?'on':''}">সত্য</button><button data-v="F" class="${cur[si]==='F'?'on':''}">মিথ্যা</button></div></div>`).join('')+
       `<button class="btn" id="nx">${idx===n-1?'জমা দিন':'পরের প্রশ্ন'}</button></div>`;
     app.querySelectorAll('.tf button').forEach(bt=>bt.onclick=()=>{
@@ -337,7 +362,10 @@ act.go=async()=>{
       const left=Math.min(per-(now()-qMs),e.en-now());
       if(e.en-now()<=0)return finish();
       if(left<=0)return next();
-      $('#tm').textContent=bn(Math.ceil(left/1000))+' সে.';$('#pb').style.width=Math.max(0,left/per*100)+'%';
+      const sec=Math.ceil(left/1000),fr=Math.max(0,Math.min(1,left/per)),xe=$('.ex');
+      $('#tm').textContent=bn(sec);$('#pb').style.width=fr*100+'%';$('#rf').style.strokeDashoffset=(1-fr)*276.46;
+      xe.classList.toggle('warn',sec<=10&&sec>5);xe.classList.toggle('danger',sec<=5);
+      if(sec<=5&&sec!==lastTick){lastTick=sec;beep(sec<=3?1200:900,.12);if(navigator.vibrate)navigator.vibrate(sec<=3?80:40)}
     },250);
   }
   if(now()>=e.en||idx>=n)return finish();
@@ -360,19 +388,32 @@ async function adminView(){
 }
 const ex=()=>AD.exams.find(x=>x.id===AD.id);
 async function renderAdmin(){
+  unsub();
   let kp=0;
   if(S.role==='owner'){try{kp=(await getDocs(query(collection(db,'kyc'),where('status','==','pending'),limit(99)))).size}catch(_){}}
-  const T=[['dash','ড্যাশবোর্ড'],['kyc','KYC'+(kp?' ('+bn(kp)+')':'')],['apps','আবেদন'],['exam','পরীক্ষা'],['res','ফলাফল'],['adm','অ্যাডমিন']];
+  const T=[['dash','ড্যাশবোর্ড'],['live','লাইভ'],['kyc','KYC'+(kp?' ('+bn(kp)+')':'')],['apps','আবেদন'],['exam','পরীক্ষা'],['res','ফলাফল'],['adm','অ্যাডমিন']];
   let h=`<div class="top"><a href="index.html">← সাইট</a><span><button class="ghost" data-a="tostu">শিক্ষার্থী ভিউ</button> <button class="ghost" data-a="logout">লগআউট</button></span></div><h1>নিয়ন্ত্রণ কক্ষ</h1><p style="color:var(--mu);margin:-6px 0 12px">স্বাগতম, ${esc(S.user.displayName||S.user.email||'')}</p>
   <label>পরীক্ষা বাছুন</label><select id="sel"><option value="">+ নতুন পরীক্ষা</option>${AD.exams.map(x=>`<option value="${x.id}" ${x.id===AD.id?'selected':''}>${esc(x.title)} (${fmt(x.s)})</option>`).join('')}</select>
   <div class="tabs">${T.filter(t=>S.role==='owner'||['dash','apps'].includes(t[0])).map(([k,t])=>`<button data-a="tab" data-k="${k}" class="${AD.tab===k?'on':''}">${t}</button>`).join('')}</div><div id="tabc"><div class="card"><p>লোড হচ্ছে…</p></div></div>`;
   app.innerHTML=h;
   $('#sel').onchange=e=>{AD.id=e.target.value||null;renderAdmin()};
   if(S.role!=='owner'&&!['dash','apps'].includes(AD.tab))AD.tab='dash';
-  try{await ({adm:tabAdm,dash:tabDash,exam:tabExam,apps:tabApps,res:tabRes,kyc:tabKyc})[AD.tab]()}catch(e){$('#tabc').innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`}
+  try{await ({live:tabLive,adm:tabAdm,dash:tabDash,exam:tabExam,apps:tabApps,res:tabRes,kyc:tabKyc})[AD.tab]()}catch(e){$('#tabc').innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`}
 }
 act.tab=b=>{AD.tab=b.dataset.k;renderAdmin()};
-act.tostu=()=>{S.mode='student';home()};
+act.tostu=()=>{unsub();S.mode='student';home()};
+
+/* ---------- অ্যাডমিন: লাইভ মনিটর ---------- */
+function tabLive(){
+  const e=ex();if(!e)return $('#tabc').innerHTML=`<div class="card"><p>আগে পরীক্ষা তৈরি করুন।</p></div>`;
+  $('#tabc').innerHTML=`<div class="card"><h2>লাইভ মনিটর</h2><p id="lv_s">সংযোগ হচ্ছে…</p></div><div id="lv"></div>`;
+  AD.unsub=onSnapshot(query(collection(db,'attempts'),where('examId','==',e.id)),sn=>{
+    const L=sn.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.flags||0)-(a.flags||0));
+    const s=$('#lv_s'),v=$('#lv');if(!s||!v)return;
+    s.innerHTML='চলছে: <b>'+bn(L.filter(x=>!x.done&&!x.failed).length)+'</b> · জমা: <b>'+bn(L.filter(x=>x.done&&!x.failed).length)+'</b> · বাতিল: <b>'+bn(L.filter(x=>x.failed).length)+'</b> · সন্দেহ: <b style="color:var(--bad)">'+bn(L.filter(x=>(x.flags||0)>=3).length)+'</b>';
+    v.innerHTML=L.map(x=>`<div class="card"><h2>${esc(x.name)} ${x.failed?'<span class="tag bad">বাতিল</span>':x.done?'<span class="tag ok">জমা</span>':'<span class="tag">চলছে</span>'}</h2><p>প্রশ্ন ${bn((x.idx||0)+1)} / ${bn(e.qCount||0)} · ট্যাব বদল: <b style="color:${x.flags?'var(--bad)':'inherit'}">${bn(x.flags||0)}</b></p><div class="pg" style="margin:8px 0 0"><i style="width:${Math.min(100,((x.idx||0)+(x.done?1:0))/(e.qCount||1)*100)}%"></i></div></div>`).join('')||'<div class="card"><p>এখনো কেউ শুরু করেনি।</p></div>';
+  },er=>{const t=$('#lv_s');if(t)t.textContent=er.message});
+}
 
 /* ---------- অ্যাডমিন: KYC ---------- */
 async function tabKyc(){
@@ -426,8 +467,9 @@ async function tabDash(){
   $('#tabc').innerHTML=`<div class="card"><h2>${esc(e.title)}</h2><p>${fmt(e.s)} → ${fmt(e.en)}</p></div><div class="stats">`+
     c(ap.length,'মোট আবেদন')+c(ap.filter(x=>x.status==='pending').length,'অপেক্ষমাণ')+c(ap.filter(x=>x.status==='approved').length,'অনুমোদিত')+
     c(at.length,'পরীক্ষা দিয়েছে')+c(at.filter(x=>(x.flags||0)>=3).length,'সন্দেহজনক')+c(avg,'গড় নম্বর')+
-    `</div><div class="card"><button class="btn" data-a="apprall">সব অপেক্ষমাণ একসাথে অনুমোদন</button>${S.role==='owner'?'<button class="btn" data-a="csv">ফলাফল Excel (CSV) ডাউনলোড</button>':''}</div>`;
+    `</div><div class="card">${S.role==='owner'?'<button class="btn" data-a="ext">শেষের সময় ৫ মিনিট বাড়ান</button>':''}<button class="btn" data-a="apprall">সব অপেক্ষমাণ একসাথে অনুমোদন</button>${S.role==='owner'?'<button class="btn" data-a="csv">ফলাফল Excel (CSV) ডাউনলোড</button>':''}</div>`;
 }
+act.ext=async()=>{const e=ex();await updateDoc(doc(db,'exams',e.id),{endAt:Timestamp.fromMillis(e.en+3e5)});toast('৫ মিনিট বাড়ানো হয়েছে');adminView()};
 act.apprall=async()=>{
   const q=await getDocs(query(collection(db,'apps'),where('examId','==',AD.id),where('status','==','pending')));
   if(q.empty)return toast('অপেক্ষমাণ কেউ নেই');
@@ -457,6 +499,7 @@ async function tabExam(){
   <small class="h">৩০ প্রশ্ন × ২৫ সেকেন্ড = ১২.৫ মিনিট, সেই হিসাবে শেষের সময় দিন।</small>
   <label>প্রতি প্রশ্নের সময় (সেকেন্ড)</label><input id="x_p" type="number" min="5" value="${e?.secPerQ||25}">
   <label>ভুল স্টেটমেন্টে নম্বর কাটা (০ = কাটবে না)</label><input id="x_n" type="number" step="0.05" min="0" value="${e?.neg||0}">
+  <label>অটো-বাতিল: এতবার ট্যাব/ফুলস্ক্রিন ছাড়লে পরীক্ষা বাতিল (০ = বন্ধ)</label><input id="x_f" type="number" min="0" value="${e?.maxFlags||0}">
   <label>প্রশ্ন (প্রতি প্রশ্নে ১ লাইন প্রশ্ন + ৫ লাইন "স্টেটমেন্ট | T বা F", প্রশ্নের মাঝে ফাঁকা লাইন)</label>
   <textarea id="x_q" placeholder="প্রশ্ন লিখুন
 প্রথম স্টেটমেন্ট | T
@@ -480,7 +523,7 @@ act.saveex=async b=>{
     const items=parseQ(val('x_q')),s=new Date(val('x_s')),en=new Date(val('x_e'));
     if(isNaN(s)||isNaN(en)||en<=s)throw new Error('সময় ঠিক করুন।');
     const ref=AD.id?doc(db,'exams',AD.id):doc(collection(db,'exams'));
-    const data={title:val('x_t'),startAt:Timestamp.fromDate(s),endAt:Timestamp.fromDate(en),secPerQ:Math.round(+val('x_p'))||25,neg:+val('x_n')||0,qCount:items.length};
+    const data={title:val('x_t'),startAt:Timestamp.fromDate(s),endAt:Timestamp.fromDate(en),secPerQ:Math.round(+val('x_p'))||25,neg:+val('x_n')||0,maxFlags:Math.round(+val('x_f'))||0,qCount:items.length};
     if(!AD.id)data.resultsPublished=false;
     b.disabled=true;
     const w=writeBatch(db);
@@ -498,7 +541,7 @@ async function tabApps(){
   $('#tabc').innerHTML=`<p style="color:var(--mu);margin-bottom:10px">মোট ${bn(L.length)} জন, অনুমোদিত ${bn(L.filter(x=>x.status==='approved').length)} জন</p>`+
   (L.map(x=>x.status==='rejected'?`<div class="card"><p>বাতিল, ব্যক্তিগত তথ্য মুছে ফেলা হয়েছে</p></div>`:`<div class="card"><h2>${esc(x.name)} <span class="tag ${x.status==='approved'?'ok':''}">${x.status==='approved'?'অনুমোদিত':'অপেক্ষমাণ'}</span></h2>
   <p>ফোন: <a class="tel" href="tel:${esc(x.phone)}">${esc(x.phone)}</a></p><p>ইমেইল: ${esc(x.email)}</p><p>ডিপার্টমেন্ট: ${esc(x.inst)}</p><p>ব্যাচ: ${esc(x.batch)}</p>
-  <div class="row">${x.status==='approved'?`<button class="ghost" style="border-radius:12px" data-a="st" data-id="${x.id}" data-v="pending">অনুমোদন তুলে নিন</button>`:`<button class="y" data-a="st" data-id="${x.id}" data-v="approved">অনুমোদন</button>`}<button class="n" data-a="st" data-id="${x.id}" data-v="rejected">বাতিল (তথ্য মুছবে)</button></div></div>`).join('')||`<div class="card"><p>কোনো আবেদন নেই।</p></div>`);
+  <div class="row">${x.status==='approved'?`<button class="ghost" data-a="st" data-id="${x.id}" data-v="pending">অনুমোদন তুলে নিন</button>`:`<button class="y" data-a="st" data-id="${x.id}" data-v="approved">অনুমোদন</button>`}<button class="n" data-a="st" data-id="${x.id}" data-v="rejected">বাতিল (তথ্য মুছবে)</button></div></div>`).join('')||`<div class="card"><p>কোনো আবেদন নেই।</p></div>`);
 }
 act.st=async b=>{
   const id=b.dataset.id,ref=doc(db,'apps',id);
