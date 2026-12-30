@@ -431,6 +431,17 @@ body.pf{overflow:hidden}
 .pf-btn{display:block;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--tx);font:inherit;font-size:15px;cursor:pointer}
 </style>  
 <link rel="stylesheet" href="chat.css">
+<style>
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:
+    linear-gradient(rgba(255,255,255,.7), rgba(255,255,255,.7)),
+    url("bg.jpg") center / cover no-repeat;
+}
+</style>
 </head>  
 <body>  
 <div id="auth" class="ld"><div class="ac">  
@@ -572,7 +583,7 @@ body.pf{overflow:hidden}
   <div class="acc" id="tut"></div>  
 </div></section>  <div class="sov" id="sov"></div>  
 <div class="sheet" id="sh"><button class="x sx" id="sx" aria-label="Close">×</button><div id="sb2"></div></div>  
-<nav class="tabs" id="tb"><a href="#about"><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.5v.01'/></svg>About</a><a href="#anatomy"><svg viewBox='0 0 24 24'><path d='M3 12h4l3-8 4 16 3-8h4'/></svg>Anatomy</a><a href="#depts"><svg viewBox='0 0 24 24'><path d='M2 9l10-5 10 5-10 5z'/><path d='M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5'/></svg>Depts</a><a href="#teachers"><svg viewBox='0 0 24 24'><path d='M3 6.5c3-1.5 6-1.5 9 0c3-1.5 6-1.5 9 0v12c-3-1.5-6-1.5-9 0c-3-1.5-6-1.5-9 0z'/><path d='M12 6.5v12'/></svg>Teachers</a><a href="#notice"><svg viewBox='0 0 24 24'><path d='M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z'/><path d='M10 21h4'/></svg>Notice</a><a href="#contact"><svg viewBox='0 0 24 24'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z'/></svg>Contact</a></nav>  
+<nav class="tabs" id="tb"><a href="#home"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2'><path d='M3 11l9-8 9 8M5 10v10h14V10'/></svg>Home</a><a href="#about"><svg viewBox='0 0 24 24'><circle cx='12' cy='12' r='9'/><path d='M12 11v6M12 7.5v.01'/></svg>About</a><a href="#anatomy"><svg viewBox='0 0 24 24'><path d='M3 12h4l3-8 4 16 3-8h4'/></svg>Anatomy</a><a href="#depts"><svg viewBox='0 0 24 24'><path d='M2 9l10-5 10 5-10 5z'/><path d='M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5'/></svg>Depts</a><a href="#teachers"><svg viewBox='0 0 24 24'><path d='M3 6.5c3-1.5 6-1.5 9 0c3-1.5 6-1.5 9 0v12c-3-1.5-6-1.5-9 0c-3-1.5-6-1.5-9 0z'/><path d='M12 6.5v12'/></svg>Teachers</a><a href="#notice"><svg viewBox='0 0 24 24'><path d='M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15z'/><path d='M10 21h4'/></svg>Notice</a><a href="#contact"><svg viewBox='0 0 24 24'><path d='M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z'/></svg>Contact</a></nav>  
 <div class="ap-detail" id="apDetail"><div class="ap-detail-inner"><button class="ap-close" id="apClose" aria-label="Close">×</button><div id="apContent"></div></div></div>
 <div class="ap-detail" id="tpDetail"><div class="ap-detail-inner"><div class="tp-bar"><button class="tp-back" id="tpBack">← Back</button><button class="ap-close" id="tpClose" aria-label="Close">×</button></div><div id="tpContent"></div></div></div>
 <section id="chat" class="pg"><div class="wrap">
@@ -612,11 +623,11 @@ const NOTICES=[
   
 const CONTACT=[
   ["Authority","IHT ছাত্রশিবির"],
-  ["Phone","<a href='tel:+8801775919867'>+8801775919867</a>"],
-  ["WhatsApp","<a href='https://wa.me/8801341343955' target='_blank' rel='noopener'>Message on WhatsApp</a>"],
-  ["Email","<a href='mailto:lulliputin@gmail.com'>lulliputin@gmail.com</a>"],
+  ["Phone","<a href='tel:+8801732563330'>+8801732563330</a>"],
+  ["WhatsApp","<a href='https://wa.me/+8801732563330' target='_blank' rel='noopener'>Message on WhatsApp</a>"],
+  ["Email","<a href='mailto:medixforumbics@gmail.com'>medixforumbics@gmail.com</a>"],
   ["Facebook","<a href='https://www.facebook.com/share/193f7Z56Yf/' target='_blank' rel='noopener'>Facebook Page</a>"],
-  ["Address","আইএইচটি-শাখা, রাজশাহী-মহানগর"]
+  ["Address","প্যারামেডিক্যাল রোড, লক্ষ্মীপুর, রাজপাড়া, রাজশাহী-৬০০০।"]
 ];
 const DEVELOPER="Tanvir Ahmed Sifat";  
 /* ADMIN: এই email দিয়ে লগইন করলে "Verify Students" মেনু দেখা যাবে (Firestore Rules এর email এর সাথে মিলতে হবে) */  
