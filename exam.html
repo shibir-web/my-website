@@ -118,6 +118,17 @@ const shuf=(arr,r)=>{for(let i=arr.length-1;i>0;i--){const j=Math.floor(r()*(i+1
 const norm=d=>({...d.data(),id:d.id,s:d.data().startAt.toMillis(),en:d.data().endAt.toMillis()});
 const act={};
 const unsub=()=>{if(AD.unsub){AD.unsub();AD.unsub=null}};
+/* ট্যাবের পাশে অপেক্ষমাণ সংখ্যা (নিজে নিজে হালনাগাদ হয়) */
+AD.cnt={kyc:0,apps:0};AD.bu=[];
+const TBASE={kyc:'KYC',apps:'আবেদন'};
+const cntTxt=n=>n?' ('+(n>99?bn(99)+'+':bn(n))+')':'';
+function setCnt(k,n){AD.cnt[k]=n;const b=document.querySelector('button[data-a="tab"][data-k="'+k+'"]');if(b)b.textContent=TBASE[k]+cntTxt(n)}
+function stopBadges(){AD.bu.forEach(f=>{try{f()}catch(_){}});AD.bu=[]}
+function startBadges(){
+  if(AD.bu.length)return;
+  AD.bu.push(onSnapshot(query(collection(db,'apps'),where('status','==','pending'),limit(100)),sn=>setCnt('apps',sn.size),()=>{}));
+  if(S.role==='owner')AD.bu.push(onSnapshot(query(collection(db,'kyc'),where('status','==','pending'),limit(100)),sn=>setCnt('kyc',sn.size),()=>{}));
+}
 app.addEventListener('click',ev=>{const b=ev.target.closest('[data-a]');if(b&&act[b.dataset.a])act[b.dataset.a](b)});
 app.addEventListener('change',ev=>{if(ev.target.id==='k_photo')previewPhoto(ev.target)});
 app.addEventListener('input',ev=>{if(ev.target.id==='kq')renderKyc()});
@@ -143,7 +154,7 @@ const fail=e=>{const x=$('#er');if(x)x.textContent=e.message;else toast(e.messag
 act.google=()=>signInWithPopup(auth,new GoogleAuthProvider()).catch(fail);
 act.emlogin=()=>signInWithEmailAndPassword(auth,val('em'),val('pw')).catch(fail);
 act.emreg=()=>createUserWithEmailAndPassword(auth,val('em'),val('pw')).catch(fail);
-act.logout=()=>{unsub();signOut(auth)};
+act.logout=()=>{unsub();stopBadges();signOut(auth)};
 function gateView(msg){
   app.innerHTML=`<div class="top"><a href="index.html">← হোম</a><button class="ghost" data-a="logout">লগআউট</button></div><h1>সাপ্তাহিক পরীক্ষা</h1><div class="card"><p>${msg}</p><p style="margin-top:10px"><a class="tel" href="index.html">মূল সাইটে যান</a></p></div>`;
 }
@@ -389,19 +400,17 @@ async function adminView(){
 const ex=()=>AD.exams.find(x=>x.id===AD.id);
 async function renderAdmin(){
   unsub();
-  let kp=0;
-  if(S.role==='owner'){try{kp=(await getDocs(query(collection(db,'kyc'),where('status','==','pending'),limit(99)))).size}catch(_){}}
-  const T=[['dash','ড্যাশবোর্ড'],['live','লাইভ'],['kyc','KYC'+(kp?' ('+bn(kp)+')':'')],['apps','আবেদন'],['exam','পরীক্ষা'],['res','ফলাফল'],['adm','অ্যাডমিন']];
-  let h=`<div class="top"><a href="index.html">← সাইট</a><span><button class="ghost" data-a="tostu">শিক্ষার্থী ভিউ</button> <button class="ghost" data-a="logout">লগআউট</button></span></div><h1>নিয়ন্ত্রণ কক্ষ</h1><p style="color:var(--mu);margin:-6px 0 12px">স্বাগতম, ${esc(S.user.displayName||S.user.email||'')}</p>
+  const T=[['dash','ড্যাশবোর্ড'],['live','লাইভ'],['kyc','KYC'+cntTxt(AD.cnt.kyc)],['apps','আবেদন'+cntTxt(AD.cnt.apps)],['exam','পরীক্ষা'],['res','ফলাফল'],['adm','অ্যাডমিন']];
+  let h=`<div class="top"><a href="index.html">← হোম</a></div><h1>নিয়ন্ত্রণ কক্ষ</h1><p style="color:var(--mu);margin:-6px 0 12px">স্বাগতম, ${esc(S.user.displayName||S.user.email||'')}</p>
   <label>পরীক্ষা বাছুন</label><select id="sel"><option value="">+ নতুন পরীক্ষা</option>${AD.exams.map(x=>`<option value="${x.id}" ${x.id===AD.id?'selected':''}>${esc(x.title)} (${fmt(x.s)})</option>`).join('')}</select>
   <div class="tabs">${T.filter(t=>S.role==='owner'||['dash','apps'].includes(t[0])).map(([k,t])=>`<button data-a="tab" data-k="${k}" class="${AD.tab===k?'on':''}">${t}</button>`).join('')}</div><div id="tabc"><div class="card"><p>লোড হচ্ছে…</p></div></div>`;
-  app.innerHTML=h;
+  app.innerHTML=h;startBadges();
   $('#sel').onchange=e=>{AD.id=e.target.value||null;renderAdmin()};
   if(S.role!=='owner'&&!['dash','apps'].includes(AD.tab))AD.tab='dash';
   try{await ({live:tabLive,adm:tabAdm,dash:tabDash,exam:tabExam,apps:tabApps,res:tabRes,kyc:tabKyc})[AD.tab]()}catch(e){$('#tabc').innerHTML=`<div class="card"><p>${esc(e.message)}</p></div>`}
 }
 act.tab=b=>{AD.tab=b.dataset.k;renderAdmin()};
-act.tostu=()=>{unsub();S.mode='student';home()};
+act.tostu=()=>{unsub();stopBadges();S.mode='student';home()};
 
 /* ---------- অ্যাডমিন: লাইভ মনিটর ---------- */
 function tabLive(){
@@ -617,7 +626,7 @@ act.frombank=async()=>{
 };
 async function tabAdm(){
   const q=await getDocs(collection(db,'admins'));
-  $('#tabc').innerHTML=`<div class="card"><h2>সহকারী যোগ করুন</h2><small class="h">সহকারী শুধু ড্যাশবোর্ড দেখতে এবং আবেদন অনুমোদন/বাতিল করতে পারবেন। Authentication → Users থেকে তার UID দিন।</small><input id="a_u" placeholder="User UID"><button class="btn" data-a="addadm">সহকারী করুন</button></div>`+
+  $('#tabc').innerHTML=`<div class="card"><h2>সহকারী যোগ করুন</h2><small class="h">সহকারী শুধু ড্যাশবোর্ড দেখতে এবং আবেদন অনুমোদন/বাতিল করতে পারবেন। Authentication → Users থেকে তার UID দিন।</small><input id="a_u" placeholder="User UID"><button class="btn" data-a="addadm">সহকারী করুন</button></div><div class="card"><h2>শিক্ষার্থী ভিউ</h2><small class="h">ছাত্ররা পরীক্ষার পেজ যেভাবে দেখে, সেভাবে দেখুন। ফিরতে ওখানের “অ্যাডমিন” বাটন চাপুন।</small><button class="btn" data-a="tostu">শিক্ষার্থী ভিউ দেখুন</button></div>`+
   q.docs.map(d=>`<div class="card"><p style="word-break:break-all">${esc(d.id)} · <b>${d.data().role==='owner'?'মালিক':'সহকারী'}</b></p>${d.id!==S.user.uid?`<div class="row"><button class="n" data-a="rmadm" data-id="${esc(d.id)}">সরান</button></div>`:''}</div>`).join('');
 }
 act.addadm=async()=>{const u=val('a_u');if(!u)return;await setDoc(doc(db,'admins',u),{role:'helper'});toast('যোগ হয়েছে');tabAdm()};

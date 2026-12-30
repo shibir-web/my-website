@@ -23,7 +23,6 @@ var AD_SETTINGS = {
     '#myAd img{width:100%;max-height:90px;object-fit:contain;border-radius:8px;display:block;background:#fff}' +
     '#myAd .tag{position:absolute;left:4px;top:4px;font:10px sans-serif;background:rgba(0,0,0,.65);color:#fff;padding:1px 5px;border-radius:4px}' +
     '#myAd .x{position:absolute;right:4px;top:4px;width:22px;height:22px;border:0;border-radius:50%;background:rgba(0,0,0,.7);color:#fff;font-size:14px;line-height:22px;cursor:pointer;padding:0}' +
-    '#adFab{position:fixed;right:12px;bottom:190px;z-index:9995;display:none;border:0;border-radius:99px;padding:10px 16px;background:#0B6B3A;color:#fff;font:600 14px sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}' +
     '#adPanel{position:fixed;inset:0;z-index:9999;display:none;background:rgba(0,0,0,.6);align-items:flex-start;justify-content:center;overflow:auto;padding:16px}' +
     '#adPanel .card{background:#fff;color:#173327;width:100%;max-width:520px;border-radius:16px;padding:16px;font:15px/1.5 sans-serif}' +
     '#adPanel h3{margin:0 0 10px;font-size:18px}#adPanel label{display:block;margin:10px 0 3px;font-size:13px;color:#555}' +
@@ -67,11 +66,9 @@ var AD_SETTINGS = {
   }
 
   /* ---------- অ্যাডমিন প্যানেল ---------- */
-  var fab, panel, selImg = '';
+  var panel, selImg = '';
   function buildAdmin() {
-    if (fab) { fab.style.display = 'block'; return; }
-    fab = document.createElement('button'); fab.id = 'adFab'; fab.textContent = '📢 বিজ্ঞাপন'; fab.style.display = 'block';
-    document.body.appendChild(fab);
+    if (panel) return;
     panel = document.createElement('div'); panel.id = 'adPanel';
     panel.innerHTML =
       '<div class="card"><h3>📢 বিজ্ঞাপন নিয়ন্ত্রণ</h3>' +
@@ -83,12 +80,13 @@ var AD_SETTINGS = {
       '<div style="margin-top:12px"><button class="btn" id="adAdd">বিজ্ঞাপন যোগ করুন</button> <button class="btn2" id="adClose">বন্ধ করুন</button></div>' +
       '<div id="adMsg"></div><h3 style="margin-top:14px">আপনার বিজ্ঞাপনসমূহ</h3><div id="adList"></div></div>';
     document.body.appendChild(panel);
-    fab.onclick = function () { panel.style.display = 'flex'; renderList(); };
     panel.querySelector('#adClose').onclick = function () { panel.style.display = 'none'; };
     panel.onclick = function (e) { if (e.target === panel) panel.style.display = 'none'; };
     panel.querySelector('#adFile').onchange = onFile;
     panel.querySelector('#adAdd').onclick = addAd;
   }
+  /* মেনুর "📢 বিজ্ঞাপন" বাটন এটা চালায় (শুধু অ্যাডমিন) */
+  window.openAdsPanel = function () { if (!isAdmin) return; buildAdmin(); panel.style.display = 'flex'; renderList(); };
   function msg(t, bad) { var m = document.getElementById('adMsg'); if (m) { m.textContent = t; m.style.color = bad ? '#b00020' : '#0B6B3A'; } }
   function onFile(e) {
     var f = e.target.files[0]; selImg = ''; var pv = document.getElementById('adPrev'); pv.style.display = 'none';
@@ -147,7 +145,6 @@ var AD_SETTINGS = {
     if (unsub) { unsub(); unsub = null; }
     clearInterval(timer); timer = null; ads = []; started = false; box.style.display = 'none';
     isAdmin = !!(u && u.email && u.email.toLowerCase() === AD_SETTINGS.adminEmail.toLowerCase() && u.emailVerified);
-    if (fab) fab.style.display = isAdmin ? 'block' : 'none';
     if (!u) return;
     if (isAdmin) buildAdmin();
     setTimeout(function () {
